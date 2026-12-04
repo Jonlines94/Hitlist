@@ -1,0 +1,927 @@
+{
+ "version": 1,
+ "updated": "2026-12-04T21:36:02Z",
+ "title": "Lines Dev launch hit list",
+ "phases": [
+  {
+   "id": "p0",
+   "title": "Phase 0. Decisions only you can make",
+   "note": "Nothing else can be finished until these are answered. Most take minutes.",
+   "items": [
+    {
+     "id": "d1",
+     "t": "Decide which products are for sale at launch. Ledger is ready first; choose whether Media Sync, Ledger Server, Profile Outliner and Fleet Controller launch now or are labelled coming soon (Debitra stays coming soon)",
+     "who": "You",
+     "needs": []
+    },
+    {
+     "id": "d2",
+     "t": "Give me the Ledger Server pricing: base price, how many users it covers (5?), and the discount bands",
+     "who": "You",
+     "needs": []
+    },
+    {
+     "id": "d3",
+     "t": "Decide how Ledger Server is sold in Lemon Squeezy: one product per size, or something else",
+     "who": "You",
+     "needs": [
+      "d2"
+     ]
+    },
+    {
+     "id": "d4",
+     "t": "Decide whether the site uses analytics (privacy-friendly) or none",
+     "who": "You",
+     "needs": []
+    },
+    {
+     "id": "d5",
+     "t": "Choose the support email address and the response time you can keep",
+     "who": "You",
+     "needs": []
+    }
+   ]
+  },
+  {
+   "id": "p1",
+   "title": "Phase 1. Accounts and groundwork",
+   "note": "Mostly yours, and most can run side by side. This is the base everything else stands on.",
+   "items": [
+    {
+     "id": "a1",
+     "t": "Put every account and secret in a password manager with a recovery plan: GitHub, Lemon Squeezy, Azure, Cloudflare R2, hosting, domain, licensing server",
+     "who": "You",
+     "needs": []
+    },
+    {
+     "id": "a2",
+     "t": "Set up domain email with SPF, DKIM and DMARC so licence and support mail does not land in spam",
+     "who": "You",
+     "needs": [
+      "d5"
+     ]
+    },
+    {
+     "id": "a3",
+     "t": "Check whether Lines Dev Ltd needs to register with the ICO (UK data protection fee)",
+     "who": "You",
+     "needs": []
+    },
+    {
+     "id": "a4",
+     "t": "Complete Lemon Squeezy store activation: identity and business verification, payout bank account (company account), tax details",
+     "who": "You",
+     "needs": []
+    },
+    {
+     "id": "a5",
+     "t": "Make a test payout to the company bank account and confirm it arrives",
+     "who": "You",
+     "needs": [
+      "a4"
+     ]
+    },
+    {
+     "id": "a6",
+     "t": "Tell your accountant about software sales, subscriptions and VAT thresholds",
+     "who": "You",
+     "needs": []
+    },
+    {
+     "id": "a7",
+     "t": "Add the Azure federated credentials for main and server-edition so builds are signed",
+     "who": "You",
+     "needs": []
+    },
+    {
+     "id": "a8",
+     "t": "Confirm the new website is actually live on linesdevltd.co.uk (the audit found the old build still being served)",
+     "who": "Both",
+     "needs": []
+    }
+   ]
+  },
+  {
+   "id": "p2",
+   "title": "Phase 2. Licensing server live",
+   "note": "Without this, no customer key can work, so it must be live before anything is sold.",
+   "items": [
+    {
+     "id": "l1",
+     "t": "Generate and store the production secrets safely: signing keys, key pepper, webhook secret, with a written recovery plan",
+     "who": "You",
+     "needs": [
+      "a1"
+     ]
+    },
+    {
+     "id": "l2",
+     "t": "HTTPS and routing for the licensing endpoints on linesdevltd.co.uk, with the firewall limited to what is needed",
+     "who": "You",
+     "needs": []
+    },
+    {
+     "id": "l3",
+     "t": "Deploy the updated licensing server (seats and server product) to production",
+     "who": "You",
+     "needs": [
+      "l1",
+      "l2"
+     ]
+    },
+    {
+     "id": "l4",
+     "t": "Automatic database backups, plus a tested restore. A lost licence database would lock out every customer",
+     "who": "You",
+     "needs": [
+      "l3"
+     ]
+    },
+    {
+     "id": "l5",
+     "t": "Uptime monitoring with an alert to your phone or email",
+     "who": "You",
+     "needs": [
+      "l3"
+     ]
+    },
+    {
+     "id": "l6",
+     "t": "Production smoke test against the live server: activate, refresh, deactivate and move a key",
+     "who": "Both",
+     "needs": [
+      "l3"
+     ]
+    },
+    {
+     "id": "l7",
+     "t": "Confirm the abuse protections work in production: rate limits, device limit, 3 key moves per 12 months",
+     "who": "Me",
+     "needs": [
+      "l3"
+     ]
+    },
+    {
+     "id": "l8",
+     "t": "Review logs to confirm no keys or personal data leak into them",
+     "who": "Me",
+     "needs": [
+      "l6"
+     ]
+    },
+    {
+     "id": "l9",
+     "t": "Write the admin runbook: issue a manual licence, revoke, extend, change seats, look up a customer by email",
+     "who": "Me",
+     "needs": [
+      "l3"
+     ]
+    },
+    {
+     "id": "l10",
+     "t": "Document what the licensing server stores (key hash, device name, dates) for the privacy policy",
+     "who": "Me",
+     "needs": [
+      "l3"
+     ]
+    },
+    {
+     "id": "l11",
+     "t": "Confirm the apps keep working through the offline grace period if the licensing server is down, and write down what customers see",
+     "who": "Me",
+     "needs": [
+      "l6"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p3",
+   "title": "Phase 3. Products ready to ship",
+   "note": "Get each product you chose in Phase 0 to a signed, tested, installable state. Ledger goes first.",
+   "items": [
+    {
+     "id": "p1",
+     "t": "Triage the 11 PDF quote-reading unit tests that fail before and after my changes: fix or retire them",
+     "who": "Me",
+     "needs": []
+    },
+    {
+     "id": "p2",
+     "t": "Full manual walk-through of Ledger on a clean install: first run, orders, quotes, documents, export, backup, restore",
+     "who": "You",
+     "needs": []
+    },
+    {
+     "id": "p3",
+     "t": "Check the subscription screens read clearly: licence entry, renewal, read-only mode, moving to another PC",
+     "who": "Both",
+     "needs": [
+      "l6"
+     ]
+    },
+    {
+     "id": "p12",
+     "t": "Write in-app help and a short getting-started guide for Ledger",
+     "who": "Me",
+     "needs": []
+    },
+    {
+     "id": "p4",
+     "t": "Build and sign the Ledger installer",
+     "who": "Me",
+     "needs": [
+      "a7",
+      "p1"
+     ]
+    },
+    {
+     "id": "p5",
+     "t": "Replace the object in R2 with the signed Ledger-Setup.exe",
+     "who": "You",
+     "needs": [
+      "p4"
+     ]
+    },
+    {
+     "id": "p6",
+     "t": "Confirm the website download button serves the current signed version, with the version number shown",
+     "who": "Me",
+     "needs": [
+      "p5"
+     ]
+    },
+    {
+     "id": "p7",
+     "t": "Publish a SHA-256 checksum next to each download",
+     "who": "Me",
+     "needs": [
+      "p5"
+     ]
+    },
+    {
+     "id": "p8",
+     "t": "Clean-machine install test on real Windows 10 and Windows 11 (not just the automated runner)",
+     "who": "You",
+     "needs": [
+      "p5"
+     ]
+    },
+    {
+     "id": "p9",
+     "t": "Upgrade test on a real machine: old version to new keeps data and licence",
+     "who": "Both",
+     "needs": [
+      "p8"
+     ]
+    },
+    {
+     "id": "p10",
+     "t": "Uninstall test on a real machine: nothing important left behind, data kept unless the user chooses otherwise",
+     "who": "You",
+     "needs": [
+      "p8"
+     ]
+    },
+    {
+     "id": "p11",
+     "t": "Desktop auto-update check tested from an older build to a newer one",
+     "who": "Both",
+     "needs": [
+      "p9"
+     ]
+    },
+    {
+     "id": "m1",
+     "t": "Media Sync: put the source code into its repository",
+     "who": "You",
+     "needs": [
+      "d1"
+     ]
+    },
+    {
+     "id": "m2",
+     "t": "Media Sync: add the subscription licence (£79.99/yr), licence screens and read-only behaviour, like Ledger",
+     "who": "Me",
+     "needs": [
+      "m1"
+     ]
+    },
+    {
+     "id": "m3",
+     "t": "Media Sync: add the update check",
+     "who": "Me",
+     "needs": [
+      "m2"
+     ]
+    },
+    {
+     "id": "m4",
+     "t": "Media Sync: signed installer and release pipeline",
+     "who": "Me",
+     "needs": [
+      "m3",
+      "a7"
+     ]
+    },
+    {
+     "id": "m5",
+     "t": "Media Sync: test the licensed build on your own pipeline (HDD to NAS, Tdarr, FileBot, Plex)",
+     "who": "You",
+     "needs": [
+      "m4"
+     ]
+    },
+    {
+     "id": "m6",
+     "t": "Media Sync product page: real screenshots, real price, accurate requirements",
+     "who": "Me",
+     "needs": [
+      "m4"
+     ]
+    },
+    {
+     "id": "s1",
+     "t": "Ledger Server: add the price table, plus a price page or calculator, and replace 'to be announced'",
+     "who": "Me",
+     "needs": [
+      "d2"
+     ]
+    },
+    {
+     "id": "s2",
+     "t": "Ledger Server small fixes: hide edit buttons for directors, make 'Committed' include quote-only orders, hide the desktop-only 'Locate file' button in the browser",
+     "who": "Me",
+     "needs": []
+    },
+    {
+     "id": "s3",
+     "t": "Merge the server-edition branch into Ledger main and confirm the desktop release still builds and passes tests",
+     "who": "Me",
+     "needs": [
+      "s2"
+     ]
+    },
+    {
+     "id": "s4",
+     "t": "Ledger Server: add the licensing config to the installer so licensing switches on",
+     "who": "Me",
+     "needs": [
+      "l6",
+      "s1"
+     ]
+    },
+    {
+     "id": "s5",
+     "t": "Ledger Server: build the signed installer and confirm Windows no longer shows the warning",
+     "who": "Me",
+     "needs": [
+      "a7",
+      "s4"
+     ]
+    },
+    {
+     "id": "s6",
+     "t": "Trial on a real Windows VM: install, sign in from other PCs, HTTPS certificate, restart the VM, upgrade",
+     "who": "You",
+     "needs": [
+      "s5"
+     ]
+    },
+    {
+     "id": "s7",
+     "t": "Realistic load check: about 20 departments by 10 people, many orders and documents",
+     "who": "Me",
+     "needs": [
+      "s4"
+     ]
+    },
+    {
+     "id": "s8",
+     "t": "Write and test the restore-from-backup procedure on the server",
+     "who": "Me",
+     "needs": [
+      "s6"
+     ]
+    },
+    {
+     "id": "s9",
+     "t": "Publish the update manifest the server checks (only once a real release exists)",
+     "who": "Me",
+     "needs": [
+      "s5"
+     ]
+    },
+    {
+     "id": "s10",
+     "t": "Administrator guide on the website and as a download, plus a short quick-start for whoever installs it",
+     "who": "Me",
+     "needs": [
+      "s6"
+     ]
+    },
+    {
+     "id": "s11",
+     "t": "Move the Ledger Server page from 'In development' to released",
+     "who": "Me",
+     "needs": [
+      "s6",
+      "s7",
+      "s8",
+      "s10"
+     ]
+    },
+    {
+     "id": "o1",
+     "t": "Profile Outliner: licence, sign and price it, or label it clearly as not yet for sale",
+     "who": "You",
+     "needs": [
+      "d1"
+     ]
+    },
+    {
+     "id": "o2",
+     "t": "Fleet Controller: verify on real Apple TV and Google TV hardware before it is sold, or label it",
+     "who": "You",
+     "needs": [
+      "d1"
+     ]
+    },
+    {
+     "id": "o3",
+     "t": "Debitra: stays 'coming soon' with no buy or fake sign-up button",
+     "who": "Me",
+     "needs": [
+      "d1"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p4",
+   "title": "Phase 4. Shop wired up and proven",
+   "note": "Now money flows. Each test must pass before the shop is switched on to the public.",
+   "items": [
+    {
+     "id": "sh1",
+     "t": "Create the real Lemon Squeezy products and variants: Ledger annual £29.99, plus Media Sync annual £79.99 if it is launching",
+     "who": "You",
+     "needs": [
+      "a4",
+      "d1"
+     ]
+    },
+    {
+     "id": "sh2",
+     "t": "Create the Ledger Server products per size and set LS_VARIANT_SEATS on the licensing server",
+     "who": "You",
+     "needs": [
+      "d3",
+      "l3"
+     ]
+    },
+    {
+     "id": "sh3",
+     "t": "Connect the Lemon Squeezy webhook to the licensing server (signing secret, store id, product ids, LS_VARIANT_PLANS)",
+     "who": "Both",
+     "needs": [
+      "sh1",
+      "l3"
+     ]
+    },
+    {
+     "id": "sh4",
+     "t": "Put the real store, product and variant ids into config.js on main (shop and trial products)",
+     "who": "Me",
+     "needs": [
+      "sh1"
+     ]
+    },
+    {
+     "id": "sh5",
+     "t": "Check the purchase email wording: where the key appears, download link, instructions",
+     "who": "Both",
+     "needs": [
+      "sh3"
+     ]
+    },
+    {
+     "id": "sh6",
+     "t": "Close the shop-test pull request (#3) without merging. shop-test must never reach main",
+     "who": "Me",
+     "needs": []
+    },
+    {
+     "id": "sh7",
+     "t": "Take the Lemon Squeezy store out of test mode (the shop stays off on the website for now)",
+     "who": "You",
+     "needs": [
+      "sh3",
+      "sh5"
+     ]
+    },
+    {
+     "id": "sh8",
+     "t": "Real purchase test with a real card, end to end: pay, receive key, download, activate",
+     "who": "Both",
+     "needs": [
+      "sh7",
+      "sh4",
+      "p5"
+     ]
+    },
+    {
+     "id": "sh9",
+     "t": "Refund test: refund that purchase and confirm the licence is revoked and the app goes read-only",
+     "who": "Both",
+     "needs": [
+      "sh8"
+     ]
+    },
+    {
+     "id": "sh10",
+     "t": "Renewal and failed-payment tests: what the customer sees and what the app does",
+     "who": "Both",
+     "needs": [
+      "sh8"
+     ]
+    },
+    {
+     "id": "sh11",
+     "t": "Cancellation test: access runs to the end of the paid period, then read-only, data untouched",
+     "who": "Both",
+     "needs": [
+      "sh8"
+     ]
+    },
+    {
+     "id": "sh12",
+     "t": "Check VAT receipts and invoices: confirm business customers can get a proper VAT receipt",
+     "who": "You",
+     "needs": [
+      "sh8",
+      "a6"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p5",
+   "title": "Phase 5. Website and legal",
+   "note": "Everything a customer or a regulator would look for must be real before the shop goes public.",
+   "items": [
+    {
+     "id": "w1",
+     "t": "Give me the company registration number, registered address and VAT number (if registered), and I will add them to the footer",
+     "who": "You",
+     "needs": []
+    },
+    {
+     "id": "w2",
+     "t": "Write the Terms of use / licence agreement for each product",
+     "who": "You",
+     "needs": []
+    },
+    {
+     "id": "w3",
+     "t": "Write the refund and cancellation policy page",
+     "who": "You",
+     "needs": []
+    },
+    {
+     "id": "w4",
+     "t": "Update the privacy policy: licensing server, Lemon Squeezy, email, what is stored",
+     "who": "Me",
+     "needs": [
+      "l10",
+      "a3"
+     ]
+    },
+    {
+     "id": "w5",
+     "t": "Add a cookie notice only if analytics or anything else sets cookies",
+     "who": "Me",
+     "needs": [
+      "d4"
+     ]
+    },
+    {
+     "id": "w6",
+     "t": "Support page with a real contact email and FAQ: lost key, move to a new PC, offline use, refunds, what happens when a subscription ends",
+     "who": "Me",
+     "needs": [
+      "d5",
+      "a2"
+     ]
+    },
+    {
+     "id": "w7",
+     "t": "Pricing page showing only real prices and what each includes",
+     "who": "Me",
+     "needs": [
+      "s1",
+      "sh1"
+     ]
+    },
+    {
+     "id": "w8",
+     "t": "About page: your story, who is behind it, why these products",
+     "who": "Both",
+     "needs": []
+    },
+    {
+     "id": "w9",
+     "t": "Mobile: put real product screens before the text in the hero and product sections",
+     "who": "Me",
+     "needs": []
+    },
+    {
+     "id": "w10",
+     "t": "Replace the remaining generic copy and fix the small accessibility finding on the Fleet Controller page",
+     "who": "Me",
+     "needs": []
+    },
+    {
+     "id": "w11",
+     "t": "Contact and early-access forms: confirm they really deliver to you, with a visible confirmation",
+     "who": "Both",
+     "needs": [
+      "a2"
+     ]
+    },
+    {
+     "id": "w12",
+     "t": "SEO basics: page titles, descriptions, social share images, and submit the sitemap to Google Search Console",
+     "who": "Me",
+     "needs": []
+    },
+    {
+     "id": "w13",
+     "t": "Every product page matches its status: no price or buy button on anything not ready",
+     "who": "Me",
+     "needs": [
+      "d1"
+     ]
+    },
+    {
+     "id": "w14",
+     "t": "Confirm every product page's claims and screenshots match the version actually shipped",
+     "who": "Me",
+     "needs": [
+      "p5"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p6",
+   "title": "Phase 6. Support and operations",
+   "note": "What happens after someone pays. Done before the first real customer.",
+   "items": [
+    {
+     "id": "u1",
+     "t": "Set up the support inbox with a stated response time you can keep",
+     "who": "You",
+     "needs": [
+      "a2",
+      "d5"
+     ]
+    },
+    {
+     "id": "u2",
+     "t": "Decide the process for common cases: lost key, move to a new PC, over the key-move limit, refund, invoice request, licence for a company",
+     "who": "Both",
+     "needs": [
+      "u1"
+     ]
+    },
+    {
+     "id": "u3",
+     "t": "Draft the customer-facing wording for each of those cases",
+     "who": "Me",
+     "needs": [
+      "u2"
+     ]
+    },
+    {
+     "id": "u4",
+     "t": "Write an incident plan: who you tell and what you say if the licensing server or shop fails",
+     "who": "Both",
+     "needs": [
+      "l5"
+     ]
+    },
+    {
+     "id": "u5",
+     "t": "Set up a simple way for early customers to report problems",
+     "who": "Me",
+     "needs": [
+      "u1"
+     ]
+    },
+    {
+     "id": "u6",
+     "t": "Back up everything that matters: all repos, R2 files, licensing database, signing setup",
+     "who": "Both",
+     "needs": [
+      "l4"
+     ]
+    },
+    {
+     "id": "u7",
+     "t": "Diarise domain, DNS and hosting renewals and check certificates auto-renew",
+     "who": "You",
+     "needs": []
+    },
+    {
+     "id": "u8",
+     "t": "Consider company insurance (professional indemnity / cyber)",
+     "who": "You",
+     "needs": []
+    },
+    {
+     "id": "u9",
+     "t": "Write down the release process: version bump, build, sign, upload to R2, update manifest, announce",
+     "who": "Me",
+     "needs": [
+      "p11"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p7",
+   "title": "Phase 7. Soft launch",
+   "note": "The first real customers, with a safety net.",
+   "items": [
+    {
+     "id": "sl1",
+     "t": "Final full check of the website: every link, button and form, on desktop and phone, plus speed and accessibility scores",
+     "who": "Me",
+     "needs": [
+      "w1",
+      "w2",
+      "w3",
+      "w4",
+      "w6",
+      "w7",
+      "w9",
+      "w11",
+      "w13",
+      "w14"
+     ]
+    },
+    {
+     "id": "sl2",
+     "t": "Turn the shop on in main and deploy; check checkout opens on desktop and mobile",
+     "who": "Me",
+     "needs": [
+      "sh9",
+      "sh10",
+      "sh11",
+      "sh12",
+      "sh6",
+      "sl1",
+      "u3"
+     ]
+    },
+    {
+     "id": "sl3",
+     "t": "Soft launch: 1 to 3 real customers or friendly companies buy through the real shop",
+     "who": "Both",
+     "needs": [
+      "sl2",
+      "u1"
+     ]
+    },
+    {
+     "id": "sl4",
+     "t": "Fix whatever the soft launch finds",
+     "who": "Both",
+     "needs": [
+      "sl3"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p8",
+   "title": "Phase 8. Public launch",
+   "note": "Point B: customers can find, buy, install, activate and get support.",
+   "items": [
+    {
+     "id": "pl1",
+     "t": "Run the go-live checklist: shop on, licensing live, downloads signed, legal pages live, support inbox watched",
+     "who": "Both",
+     "needs": [
+      "sl4",
+      "l4",
+      "l5",
+      "u6"
+     ]
+    },
+    {
+     "id": "pl2",
+     "t": "Announce: where, when, and what the first message says",
+     "who": "Both",
+     "needs": [
+      "pl1"
+     ]
+    },
+    {
+     "id": "pl3",
+     "t": "First-week watch: payments, activations, support mail, error logs",
+     "who": "Both",
+     "needs": [
+      "pl2"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p9",
+   "title": "Phase 9. After launch",
+   "note": "Valuable, but none of this should hold up the launch.",
+   "items": [
+    {
+     "id": "x1",
+     "t": "Review after 30 days: what sold, what confused people, what to build next",
+     "who": "Both",
+     "needs": [
+      "pl2"
+     ]
+    },
+    {
+     "id": "x2",
+     "t": "Short demo clips or videos of the real products (needs screen recordings)",
+     "who": "Both",
+     "needs": []
+    },
+    {
+     "id": "x3",
+     "t": "Changelog / release notes page",
+     "who": "Me",
+     "needs": []
+    },
+    {
+     "id": "x4",
+     "t": "Key and signing-key rotation procedure written down and tested once",
+     "who": "Me",
+     "needs": [
+      "l3"
+     ]
+    },
+    {
+     "id": "x5",
+     "t": "Desktop app that connects to a Ledger Server (you asked for browser and app; only the browser is built)",
+     "who": "Both",
+     "needs": []
+    },
+    {
+     "id": "x6",
+     "t": "Other platforms (Linux or Docker) if customers ask",
+     "who": "Both",
+     "needs": []
+    }
+   ]
+  }
+ ],
+ "done": [
+  {
+   "id": "z1",
+   "t": "Ledger annual subscription (£29.99/yr), licence entry and check screens, update-on-open"
+  },
+  {
+   "id": "z2",
+   "t": "Azure signing set up for Ledger builds"
+  },
+  {
+   "id": "z3",
+   "t": "Key-move limit (3 per 12 months), with customer wording and docs"
+  },
+  {
+   "id": "z4",
+   "t": "Ledger Server stage 1: server core, roles, departments, budgets, audit log"
+  },
+  {
+   "id": "z5",
+   "t": "Ledger Server stage 2: web screens for admins, directors and departments"
+  },
+  {
+   "id": "z6",
+   "t": "Ledger Server stage 3: documents attached to orders, and its page on the website"
+  },
+  {
+   "id": "z7",
+   "t": "Ledger Server stage 4: Windows installer, service, daily backups, HTTPS option, automated install tests"
+  },
+  {
+   "id": "z8",
+   "t": "Ledger Server stage 5: per-user licences, activation, read-only fallback, update check, price calculator"
+  },
+  {
+   "id": "z9",
+   "t": "Ledger Server stage 6: website page and admin guide updated"
+  }
+ ]
+}
