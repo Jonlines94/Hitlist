@@ -1,6 +1,6 @@
 {
- "version": 2,
- "updated": "2026-12-05T12:33:33Z",
+ "version": 3,
+ "updated": "2026-12-05T14:02:11Z",
  "title": "Lines Dev launch hit list",
  "phases": [
   {
@@ -869,7 +869,7 @@
   },
   {
    "id": "d2",
-   "t": "Decided: Ledger Server £199.99 per year for 5 users; extra users 6-10 get 10% off, 11-25 get 12% off, 26+ get 20% off (table saved in the Ledger repo)"
+   "t": "Decided: Ledger Server £29.99 per user per year (£149.95 for 5 users); extra users 6-10 get 10% off, 11-25 get 12% off, 26+ get 20% off (table saved in the Ledger repo)"
   },
   {
    "id": "d4",
