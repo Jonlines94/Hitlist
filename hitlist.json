@@ -1,6 +1,6 @@
 {
- "version": 1,
- "updated": "2026-12-04T21:36:02Z",
+ "version": 2,
+ "updated": "2026-12-05T12:33:33Z",
  "title": "Lines Dev launch hit list",
  "phases": [
   {
@@ -9,36 +9,12 @@
    "note": "Nothing else can be finished until these are answered. Most take minutes.",
    "items": [
     {
-     "id": "d1",
-     "t": "Decide which products are for sale at launch. Ledger is ready first; choose whether Media Sync, Ledger Server, Profile Outliner and Fleet Controller launch now or are labelled coming soon (Debitra stays coming soon)",
-     "who": "You",
-     "needs": []
-    },
-    {
-     "id": "d2",
-     "t": "Give me the Ledger Server pricing: base price, how many users it covers (5?), and the discount bands",
-     "who": "You",
-     "needs": []
-    },
-    {
      "id": "d3",
-     "t": "Decide how Ledger Server is sold in Lemon Squeezy: one product per size, or something else",
+     "t": "Decide how Ledger Server is sold in Lemon Squeezy. Suggested: one product per size (5, 10, 25, 50 users) with the band maths in each price. Say yes or suggest another way",
      "who": "You",
      "needs": [
       "d2"
      ]
-    },
-    {
-     "id": "d4",
-     "t": "Decide whether the site uses analytics (privacy-friendly) or none",
-     "who": "You",
-     "needs": []
-    },
-    {
-     "id": "d5",
-     "t": "Choose the support email address and the response time you can keep",
-     "who": "You",
-     "needs": []
     }
    ]
   },
@@ -342,7 +318,7 @@
     },
     {
      "id": "s1",
-     "t": "Ledger Server: add the price table, plus a price page or calculator, and replace 'to be announced'",
+     "t": "Ledger Server: the price table is saved; add a price page or calculator to the site and replace 'to be announced'",
      "who": "Me",
      "needs": [
       "d2"
@@ -887,6 +863,22 @@
   }
  ],
  "done": [
+  {
+   "id": "d1",
+   "t": "Decided: Ledger and Media Sync on sale at launch; Ledger Server, Profile Outliner, Fleet Controller and Debitra labelled coming soon"
+  },
+  {
+   "id": "d2",
+   "t": "Decided: Ledger Server £199.99 per year for 5 users; extra users 6-10 get 10% off, 11-25 get 12% off, 26+ get 20% off (table saved in the Ledger repo)"
+  },
+  {
+   "id": "d4",
+   "t": "Decided: no analytics on the site"
+  },
+  {
+   "id": "d5",
+   "t": "Decided: support@linesdevltd.co.uk, replies within 5 working days"
+  },
   {
    "id": "z1",
    "t": "Ledger annual subscription (£29.99/yr), licence entry and check screens, update-on-open"
