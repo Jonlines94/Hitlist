@@ -1,6 +1,6 @@
 {
- "version": 3,
- "updated": "2026-12-05T14:02:11Z",
+ "version": 4,
+ "updated": "2026-12-05T14:13:09Z",
  "title": "Lines Dev launch hit list",
  "phases": [
   {
@@ -329,6 +329,14 @@
      "t": "Ledger Server small fixes: hide edit buttons for directors, make 'Committed' include quote-only orders, hide the desktop-only 'Locate file' button in the browser",
      "who": "Me",
      "needs": []
+    },
+    {
+     "id": "s2b",
+     "t": "Ledger Server document library: have a tester file real documents on a real VM and confirm search, preview and department visibility feel right",
+     "who": "You",
+     "needs": [
+      "s6"
+     ]
     },
     {
      "id": "s3",
@@ -878,6 +886,10 @@
   {
    "id": "d5",
    "t": "Decided: support@linesdevltd.co.uk, replies within 5 working days"
+  },
+  {
+   "id": "zl",
+   "t": "Ledger Server document library built and tested: bulk filing, types, supplier/order/department links, tags, search inside PDFs, preview, saved views"
   },
   {
    "id": "z1",
