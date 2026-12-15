@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Lines Dev Launch Hit List</title>
+<meta name="claude:search" content="A launch checklist for a small software company, laid out like a metro line where each step is a station you tap to tick off. It shows what can be done right now, who does each step, what each step is waiting on, and overall progress. Works on a phone, with ticks kept in sync between devices.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0e1116);--ink:light-dark(#111,#eef0f4);--mut:light-dark(#5b6170,#9aa1b2);--line:light-dark(#e4e6ea,#262b36);--card:light-dark(#f6f7f9,#161a22);
+--you:#e6261f;--me:#0a5cff;--both:#ffb400;--ok:#00a05a;--track:light-dark(#d5d8de,#2e3440)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Figtree,system-ui,-apple-system,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+button{font:inherit;color:inherit;cursor:pointer}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:calc(env(safe-area-inset-top,0px) + 14px) max(16px,env(safe-area-inset-right)) 10px max(16px,env(safe-area-inset-left))}
+.hw{max-width:720px;margin:auto}
+h1{font-weight:800;font-size:clamp(26px,7vw,40px);line-height:1.05;margin:0;letter-spacing:-.02em}
+.sub{color:var(--mut);font-size:14px;margin:2px 0 10px}
+.prog{display:flex;align-items:center;gap:10px;font-size:14px;font-variant-numeric:tabular-nums}
+.bar{flex:1;height:8px;border-radius:9px;background:var(--track);overflow:hidden}.bar i{display:block;height:100%;width:0;background:var(--ok);transition:width .4s}
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin-top:12px;background:var(--card);border-radius:12px;padding:4px}
+.tabs button{border:0;background:none;min-height:40px;border-radius:9px;font-weight:600;font-size:15px}
+.tabs button[aria-selected=true]{background:var(--ink);color:var(--bg)}
+.who{display:flex;gap:6px;margin-top:8px;overflow-x:auto;scrollbar-width:none}
+.who button{flex:none;border:1px solid var(--line);background:var(--bg);border-radius:99px;min-height:36px;padding:0 14px;font-size:14px;font-weight:600;display:flex;align-items:center;gap:6px}
+.who button[aria-pressed=true]{border-color:var(--ink);background:var(--ink);color:var(--bg)}
+.who b{width:10px;height:10px;border-radius:50%;display:inline-block}
+</style>
+<header><div class="hw">
+  <h1>Launch hit list</h1>
+  <div class="sub">Lines Dev Ltd · tap a station to tick it off</div>
+  <div class="prog"><div class="bar"><i id="fill"></i></div><span id="count"></span></div>
+  <div class="tabs" role="tablist">
+    <button role="tab" data-v="now" aria-selected="true">Do now</button>
+    <button role="tab" data-v="all" aria-selected="false">All steps</button>
+    <button role="tab" data-v="done" aria-selected="false">Done</button>
+  </div>
+  <div class="who" id="who">
+    <button data-w="" aria-pressed="true">Everyone</button>
+    <button data-w="You" aria-pressed="false"><b style="background:var(--you)"></b>You</button>
+    <button data-w="Me" aria-pressed="false"><b style="background:var(--me)"></b>Claude</button>
+    <button data-w="Both" aria-pressed="false"><b style="background:var(--both)"></b>Both</button>
+  </div>
+</div></header>
+
+<style>
+main{max-width:720px;margin:auto;padding:8px max(16px,env(safe-area-inset-right)) calc(env(safe-area-inset-bottom,0px) + 80px) max(16px,env(safe-area-inset-left))}
+.ph{margin:22px 0 4px}
+.ph h2{font-size:19px;font-weight:800;margin:0;line-height:1.2}
+.ph p{margin:2px 0 0;color:var(--mut);font-size:14px}
+.ph .pc{font-size:13px;color:var(--mut);font-variant-numeric:tabular-nums}
+ol{list-style:none;margin:6px 0 0;padding:0}
+li{position:relative;display:grid;grid-template-columns:44px 1fr;gap:6px;padding:6px 0}
+li::before{content:"";position:absolute;left:19px;top:0;bottom:0;width:6px;background:var(--c,var(--track))}
+li:first-child::before{top:22px}li:last-child::before{bottom:calc(100% - 22px)}
+li:only-child::before{display:none}
+.st{position:relative;z-index:1;width:44px;height:44px;border:0;background:none;padding:0;display:grid;place-items:center}
+.st i{width:26px;height:26px;border-radius:50%;background:var(--bg);border:5px solid var(--c);display:grid;place-items:center;transition:transform .15s}
+.st:active i{transform:scale(.85)}
+.st:focus-visible{outline:3px solid var(--me);outline-offset:-2px;border-radius:50%}
+li.done .st i{background:var(--ok);border-color:var(--ok)}
+li.done .st i::after{content:"";width:9px;height:5px;border:3px solid #fff;border-top:0;border-right:0;transform:rotate(-45deg) translate(1px,-1px)}
+li.wait .st i{border-style:dashed;opacity:.7}
+.tx{padding-top:9px;font-size:16px;line-height:1.4}
+li.done .tx .t{color:var(--mut);text-decoration:line-through;text-decoration-thickness:1px}
+.tag{display:inline-block;font-size:12px;font-weight:800;padding:1px 8px;border-radius:99px;margin-left:6px;vertical-align:2px;color:#fff;background:var(--c)}
+.tag.b{color:#111}
+.wt{display:block;font-size:13px;color:var(--mut);margin-top:3px}
+.wt::before{content:"Waiting on: ";font-weight:600}
+.note{display:block;font-size:13px;color:var(--mut);margin-top:3px}
+.empty{color:var(--mut);padding:30px 0;text-align:center}
+.intro{color:var(--mut);font-size:14px;margin:14px 0 0}
+.sum{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:14px 0 0}
+.sum div{background:var(--card);border-radius:12px;padding:10px 12px}
+.sum b{display:block;font-size:26px;font-weight:800;line-height:1.1;font-variant-numeric:tabular-nums}
+.sum span{font-size:13px;color:var(--mut)}
+footer{color:var(--mut);font-size:13px;margin-top:28px;border-top:1px solid var(--line);padding-top:12px}
+#toast{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 18px);transform:translate(-50%,150%);background:var(--ink);color:var(--bg);border-radius:14px;padding:10px 10px 10px 16px;display:flex;gap:12px;align-items:center;font-size:15px;transition:transform .25s;z-index:9;max-width:calc(100vw - 32px)}
+#toast.on{transform:translate(-50%,0)}
+#toast button{border:0;background:var(--bg);color:var(--ink);border-radius:10px;min-height:36px;padding:0 14px;font-weight:800}
+</style>
+<main id="out"><p class="empty">Loading the list…</p></main>
+<div id="toast" role="status" aria-live="polite"><span id="tmsg"></span><button id="undo">Undo</button></div>
+
+<script type="application/json" id="bundled">__DATA__</script>
+<script>
+{
+const $ = (s) => document.querySelector(s);
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+const COL = { You: 'var(--you)', Me: 'var(--me)', Both: 'var(--both)' };
+const NAME = { You: 'You', Me: 'Claude', Both: 'Both' };
+let list = JSON.parse($('#bundled').textContent);
+let ticks = {};           // id -> time ticked by Jon
+let view = 'now', who = '', db = null, synced = false, lastTick = null;
+try { ticks = JSON.parse(localStorage.getItem('hitlist-ticks') || '{}'); } catch (e) {}
+try { view = localStorage.getItem('hitlist-view') || 'now'; who = localStorage.getItem('hitlist-who') || ''; } catch (e) {}
+
+const short = (t) => { const s = t.split(/[.:;(]| - /)[0]; return s.length > 60 ? s.slice(0, 58).replace(/\s\S*$/, '') + '…' : s; };
+
+function model() {
+  const doneList = new Map(list.done.map((d) => [d.id, d.t]));
+  const items = []; const byId = {};
+  for (const p of list.phases) for (const it of p.items) { const x = { ...it, phase: p }; items.push(x); byId[it.id] = x; }
+  const isDone = (id) => doneList.has(id) || !!ticks[id];
+  const title = (id) => byId[id] ? short(byId[id].t) : (doneList.get(id) ? short(doneList.get(id)) : id);
+  for (const x of items) { x.done = isDone(x.id); x.waiting = x.needs.filter((n) => !isDone(n)); x.ready = !x.done && !x.waiting.length; }
+  return { items, doneList, isDone, title, total: items.length + doneList.size, doneCount: doneList.size + items.filter((x) => x.done).length };
+}
+
+function row(x, m) {
+  const c = x.done ? 'var(--ok)' : COL[x.who] || 'var(--track)';
+  const tag = `<span class="tag${x.who === 'Both' ? ' b' : ''}" style="--c:${COL[x.who]}">${esc(NAME[x.who] || x.who)}</span>`;
+  const wait = !x.done && x.waiting.length ? `<span class="wt">${x.waiting.map((n) => esc(m.title(n))).join(' · ')}</span>` : '';
+  return `<li class="${x.done ? 'done' : x.waiting.length ? 'wait' : ''}" style="--c:${c}">
+    <button class="st" data-id="${esc(x.id)}" aria-label="${x.done ? 'Untick' : 'Tick off'}: ${esc(short(x.t))}"><i></i></button>
+    <div class="tx"><span class="t">${esc(x.t)}</span>${tag}${wait}</div></li>`;
+}
+
+function render() {
+  const m = model();
+  $('#fill').style.width = (100 * m.doneCount / m.total).toFixed(1) + '%';
+  $('#count').textContent = `${m.doneCount} of ${m.total} done`;
+  document.querySelectorAll('.tabs button').forEach((b) => b.setAttribute('aria-selected', b.dataset.v === view));
+  document.querySelectorAll('#who button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.w === who));
+  $('#who').hidden = view === 'done';
+  const pick = (x) => !who || x.who === who;
+  let h = '';
+  if (view === 'now') {
+    const ready = m.items.filter((x) => x.ready && pick(x));
+    const waiting = m.items.filter((x) => !x.done && !x.ready && pick(x)).length;
+    const yours = m.items.filter((x) => x.ready && x.who !== 'Me').length;
+    h += `<div class="sum"><div><b>${ready.length}</b><span>ready now</span></div><div><b>${waiting}</b><span>waiting on others</span></div><div><b>${yours}</b><span>need you</span></div></div>`;
+    h += `<p class="intro">Everything here can be done today. Tick it off and whatever was waiting on it moves up.</p>`;
+    let cur = null;
+    for (const x of ready) {
+      if (x.phase !== cur) { if (cur) h += '</ol>'; cur = x.phase; h += `<div class="ph"><h2>${esc(cur.title)}</h2></div><ol>`; }
+      h += row(x, m);
+    }
+    if (cur) h += '</ol>'; else h += `<p class="empty">Nothing ready${who ? ' for ' + esc(NAME[who]) : ''} right now.</p>`;
+  } else if (view === 'all') {
+    for (const p of list.phases) {
+      const xs = m.items.filter((x) => x.phase === p && pick(x));
+      if (!xs.length) continue;
+      const d = xs.filter((x) => x.done).length;
+      h += `<div class="ph"><h2>${esc(p.title)}</h2>${p.note ? `<p>${esc(p.note)}</p>` : ''}<span class="pc">${d} of ${xs.length} done</span></div><ol>${xs.map((x) => row(x, m)).join('')}</ol>`;
+    }
+    if (!h) h = '<p class="empty">No steps for this person.</p>';
+  } else {
+    const mine = m.items.filter((x) => x.done).sort((a, b) => (ticks[b.id] || 0) - (ticks[a.id] || 0));
+    if (mine.length) h += `<div class="ph"><h2>Ticked by you</h2><p>Tap a green station to untick it.</p></div><ol>${mine.map((x) => row(x, m)).join('')}</ol>`;
+    h += `<div class="ph"><h2>Finished</h2><span class="pc">${m.doneList.size} steps</span></div><ol>` +
+      [...list.done].reverse().map((d) => `<li class="done" style="--c:var(--ok)"><span class="st" aria-hidden="true"><i></i></span><div class="tx"><span class="t">${esc(d.t)}</span></div></li>`).join('') + '</ol>';
+  }
+  const when = list.updated ? new Date(list.updated).toLocaleString('en-GB', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }) : '';
+  h += `<footer>List version ${esc(list.version)}${when ? ', updated ' + esc(when) : ''}. ${synced ? 'Your ticks are saved and the same on every device.' : 'Ticks are saved on this device only until the connection is back.'}</footer>`;
+  $('#out').innerHTML = h;
+}
+
+async function setTick(id, on) {
+  if (on) ticks[id] = Date.now(); else delete ticks[id];
+  try { localStorage.setItem('hitlist-ticks', JSON.stringify(ticks)); } catch (e) {}
+  render();
+  if (db) {
+    try { on ? await db.doc('ticks/' + id).set({ done: true, at: ticks[id] }) : await db.doc('ticks/' + id).delete(); }
+    catch (e) { synced = false; render(); }
+  }
+}
+
+let tt = null;
+function toast(msg, undo) {
+  $('#tmsg').textContent = msg; $('#undo').hidden = !undo; lastTick = undo;
+  $('#toast').classList.add('on'); clearTimeout(tt); tt = setTimeout(() => $('#toast').classList.remove('on'), 4500);
+}
+$('#undo').addEventListener('click', () => { if (lastTick) setTick(lastTick.id, !lastTick.on); $('#toast').classList.remove('on'); });
+
+$('#out').addEventListener('click', (e) => {
+  const b = e.target.closest('button.st'); if (!b) return;
+  const id = b.dataset.id; const on = !ticks[id];
+  setTick(id, on);
+  toast(on ? 'Ticked off' : 'Unticked', { id, on });
+});
+document.querySelector('.tabs').addEventListener('click', (e) => {
+  const b = e.target.closest('button'); if (!b) return; view = b.dataset.v;
+  try { localStorage.setItem('hitlist-view', view); } catch (x) {} render(); window.scrollTo(0, 0);
+});
+$('#who').addEventListener('click', (e) => {
+  const b = e.target.closest('button'); if (!b) return; who = b.dataset.w;
+  try { localStorage.setItem('hitlist-who', who); } catch (x) {} render();
+});
+
+render();
+
+// Sync: the newest list and everyone's ticks live in the page's database (Claude updates the list there).
+(async () => {
+  try {
+    db = await window.claude?.use?.('db');
+  } catch (e) { db = null; }
+  if (!db) return;
+  db.collection('ticks').onSnapshot((snap) => {
+    if (snap.metadata && snap.metadata.fromCache) return;
+    const t = {}; for (const d of snap.docs) { const v = d.data(); if (v && v.done) t[d.id] = v.at || 1; }
+    ticks = t; synced = true;
+    try { localStorage.setItem('hitlist-ticks', JSON.stringify(ticks)); } catch (e) {}
+    render();
+  }, () => { synced = false; render(); });
+  db.doc('list/current').onSnapshot((s) => {
+    if (!s.exists) return;
+    try { const l = JSON.parse(s.data().json); if (l && l.phases && (+l.version || 0) >= (+list.version || 0)) { list = l; render(); } } catch (e) {}
+  }, () => {});
+})();
+}
+</script>
+</body>
+</html>
