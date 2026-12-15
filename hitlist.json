@@ -1,6 +1,6 @@
 {
- "version": 5,
- "updated": "2026-12-15T03:10:00Z",
+ "version": 7,
+ "updated": "2026-12-15T05:45:00Z",
  "title": "Lines Dev launch hit list",
  "phases": [
   {
@@ -8,6 +8,12 @@
    "title": "Phase 0. Decisions only you can make",
    "note": "Nothing else can be finished until these are answered. Most take minutes.",
    "items": [
+    {
+     "id": "prs",
+     "t": "Review and merge last night's pull requests. Ledger: #6 (10x faster, safe restore), then #7 (Report a problem), and #5 (product sent at activation). Website: #11 (everything website and licence-server). Website #12 only if you choose it for d6. Media Sync #1 waits for its three steps below",
+     "who": "You",
+     "needs": []
+    },
     {
      "id": "d3",
      "t": "Decide how Ledger Server is sold in Lemon Squeezy. Suggested: one product per size (5, 10, 25, 50 users) with the band maths in each price. Say yes or suggest another way",
@@ -36,16 +42,8 @@
      "needs": []
     },
     {
-     "id": "a2",
-     "t": "Set up domain email with SPF, DKIM and DMARC so licence and support mail does not land in spam",
-     "who": "You",
-     "needs": [
-      "d5"
-     ]
-    },
-    {
      "id": "a3",
-     "t": "Check whether Lines Dev Ltd needs to register with the ICO (UK data protection fee)",
+     "t": "Register with the ICO and pay the data protection fee: almost certainly Tier 1, £52 a year (£47 by Direct Debit). Do the ICO self-assessment first (drafts doc)",
      "who": "You",
      "needs": []
     },
@@ -74,6 +72,15 @@
      "t": "Add the Azure federated credentials for main and server-edition so builds are signed",
      "who": "You",
      "needs": []
+    },
+    {
+     "id": "l3s",
+     "t": "Ledger Server licences on the live server: merge website PR #12, then issue a test key with --seats and activate a test Ledger Server",
+     "who": "Both",
+     "needs": [
+      "d6",
+      "wpr"
+     ]
     }
    ]
   },
@@ -84,58 +91,35 @@
    "items": [
     {
      "id": "l1",
-     "t": "Generate and store the production secrets safely: signing keys, key pepper, webhook secret, with a written recovery plan",
+     "t": "Keep the licence signing key, LICENCE_ADMIN_TOKEN and a new BACKUP_PASSPHRASE in your password manager, with a recovery plan",
      "who": "You",
      "needs": [
       "a1"
      ]
     },
     {
-     "id": "l2",
-     "t": "HTTPS and routing for the licensing endpoints on linesdevltd.co.uk, with the firewall limited to what is needed",
-     "who": "You",
-     "needs": []
-    },
-    {
-     "id": "l3",
-     "t": "Deploy the updated licensing server (seats and server product) to production",
-     "who": "You",
-     "needs": [
-      "d6",
-      "l1",
-      "l2"
-     ]
-    },
-    {
      "id": "l4",
-     "t": "Automatic database backups, plus a tested restore. A lost licence database would lock out every customer",
+     "t": "Turn on nightly licence backups: add LICENCE_ADMIN_TOKEN and BACKUP_PASSPHRASE as secrets in the website repo (built and restore-tested; see docs/LICENSING.md)",
      "who": "You",
      "needs": [
-      "l3"
+      "l1",
+      "wpr"
      ]
     },
     {
      "id": "l5",
-     "t": "Uptime monitoring with an alert to your phone or email",
+     "t": "Uptime check (every 15 minutes) starts when PR #11 is merged: make sure GitHub emails you about failed workflows (GitHub Settings, Notifications)",
      "who": "You",
      "needs": [
-      "l3"
+      "wpr"
      ]
     },
     {
      "id": "l6",
-     "t": "Production smoke test against the live server: activate, refresh, deactivate and move a key",
-     "who": "Both",
+     "t": "Run the production smoke test: node tools/licence-smoke.cjs --rate-limit (one command; uses a throwaway key and cancels it)",
+     "who": "You",
      "needs": [
-      "l3"
-     ]
-    },
-    {
-     "id": "l7",
-     "t": "Confirm the abuse protections work in production: rate limits, device limit, 3 key moves per 12 months",
-     "who": "Me",
-     "needs": [
-      "l3"
+      "wpr"
      ]
     },
     {
@@ -158,14 +142,6 @@
      "t": "Full manual walk-through of Ledger on a clean install: first run, orders, quotes, documents, export, backup, restore",
      "who": "You",
      "needs": []
-    },
-    {
-     "id": "p3",
-     "t": "Check the subscription screens read clearly: licence entry, renewal, read-only mode, moving to another PC",
-     "who": "Both",
-     "needs": [
-      "l6"
-     ]
     },
     {
      "id": "p4",
@@ -194,10 +170,11 @@
     },
     {
      "id": "p7",
-     "t": "Publish a SHA-256 checksum next to each download",
-     "who": "Me",
+     "t": "After uploading the signed installer, set DOWNLOAD_SHA256_LEDGER and DOWNLOAD_VERSION_LEDGER in Netlify so buyers see the fingerprint and version (built in PR #11)",
+     "who": "You",
      "needs": [
-      "p5"
+      "p5",
+      "wpr"
      ]
     },
     {
@@ -277,14 +254,6 @@
      ]
     },
     {
-     "id": "m6",
-     "t": "Media Sync product page: real screenshots, real price, accurate requirements",
-     "who": "Me",
-     "needs": [
-      "m4"
-     ]
-    },
-    {
      "id": "s2b",
      "t": "Ledger Server document library: have a tester file real documents on a real VM and confirm search, preview and department visibility feel right",
      "who": "You",
@@ -294,12 +263,10 @@
     },
     {
      "id": "s4",
-     "t": "Ledger Server: add the licensing config to the installer so licensing switches on",
-     "who": "Me",
+     "t": "Ledger Server licence settings and a 'licensed' build option are ready (Ledger PR #5); they work once Ledger Server is on the live licence server (website PR #12)",
+     "who": "You",
      "needs": [
-      "d6",
-      "l6",
-      "wpr"
+      "d6"
      ]
     },
     {
@@ -320,35 +287,11 @@
      ]
     },
     {
-     "id": "s7",
-     "t": "Realistic load check: about 20 departments by 10 people, many orders and documents",
-     "who": "Me",
-     "needs": [
-      "s4"
-     ]
-    },
-    {
-     "id": "s8",
-     "t": "Write and test the restore-from-backup procedure on the server",
-     "who": "Me",
-     "needs": [
-      "s6"
-     ]
-    },
-    {
      "id": "s9",
      "t": "Publish the update manifest the server checks (only once a real release exists)",
      "who": "Me",
      "needs": [
       "s5"
-     ]
-    },
-    {
-     "id": "s10",
-     "t": "Administrator guide on the website and as a download, plus a short quick-start for whoever installs it",
-     "who": "Me",
-     "needs": [
-      "s6"
      ]
     },
     {
@@ -401,7 +344,7 @@
      "needs": [
       "d3",
       "d6",
-      "l3"
+      "l3s"
      ]
     },
     {
@@ -509,8 +452,8 @@
      "t": "Put the approved privacy policy additions live (licence server, Lemon Squeezy, how long records are kept)",
      "who": "Me",
      "needs": [
-      "drafts",
-      "a3"
+      "a3",
+      "drafts"
      ]
     },
     {
@@ -518,8 +461,8 @@
      "t": "Put the approved support page and FAQ live",
      "who": "Me",
      "needs": [
-      "drafts",
-      "a2"
+      "a2",
+      "drafts"
      ]
     },
     {
@@ -533,17 +476,17 @@
     },
     {
      "id": "w8",
-     "t": "About page: your story, who is behind it, why these products",
-     "who": "Both",
-     "needs": []
+     "t": "Approve the About page draft (about.html in PR #11) and decide whether the menu's About link should point to it",
+     "who": "You",
+     "needs": [
+      "wpr"
+     ]
     },
     {
      "id": "w11",
-     "t": "Contact and early-access forms: confirm they really deliver to you, with a visible confirmation",
-     "who": "Both",
-     "needs": [
-      "a2"
-     ]
+     "t": "Forms are wired correctly (checked: Netlify form with spam trap and a confirmation). In Netlify, Forms, Form notifications: email new submissions to support@linesdevltd.co.uk, then send one test message",
+     "who": "You",
+     "needs": []
     },
     {
      "id": "w12",
@@ -555,7 +498,7 @@
     },
     {
      "id": "w14",
-     "t": "Confirm every product page's claims and screenshots match the version actually shipped",
+     "t": "Confirm every product page's claims and screenshots match the version actually shipped (Media Sync page already corrected)",
      "who": "Me",
      "needs": [
       "p5"
@@ -563,7 +506,7 @@
     },
     {
      "id": "wpr",
-     "t": "Look at website pull request #11 (Netlify preview) and merge it: Ledger Server prices and calculator, product screenshots first on phones, sitemap, Fleet Controller cannot be bought, new licence admin commands find and extend",
+     "t": "Merge website PR #11 (after checking its Netlify preview): prices, guide, release notes, About draft, licence-server rate limits, backups, uptime check and admin commands",
      "who": "You",
      "needs": []
     },
@@ -581,36 +524,11 @@
    "note": "What happens after someone pays. Done before the first real customer.",
    "items": [
     {
-     "id": "u1",
-     "t": "Set up the support inbox with a stated response time you can keep",
-     "who": "You",
-     "needs": [
-      "a2",
-      "d5"
-     ]
-    },
-    {
      "id": "u2",
      "t": "Decide the process for common cases: lost key, move to a new PC, over the key-move limit, refund, invoice request, licence for a company",
      "who": "Both",
      "needs": [
       "drafts",
-      "u1"
-     ]
-    },
-    {
-     "id": "u4",
-     "t": "Write an incident plan: who you tell and what you say if the licensing server or shop fails",
-     "who": "Both",
-     "needs": [
-      "l5"
-     ]
-    },
-    {
-     "id": "u5",
-     "t": "Set up a simple way for early customers to report problems",
-     "who": "Me",
-     "needs": [
       "u1"
      ]
     },
@@ -633,14 +551,6 @@
      "t": "Consider company insurance (professional indemnity / cyber)",
      "who": "You",
      "needs": []
-    },
-    {
-     "id": "u9",
-     "t": "Write down the release process: version bump, build, sign, upload to R2, update manifest, announce",
-     "who": "Me",
-     "needs": [
-      "p11"
-     ]
     }
    ]
   },
@@ -651,7 +561,7 @@
    "items": [
     {
      "id": "sl1",
-     "t": "Final full check of the website: every link, button and form, on desktop and phone, plus speed and accessibility scores",
+     "t": "Final full check of the website (a dry run passed on 15 Dec: 155/155 QA checks, 989 internal links, no broken ones): repeat on launch day",
      "who": "Me",
      "needs": [
       "w1",
@@ -746,28 +656,8 @@
      ]
     },
     {
-     "id": "x2",
-     "t": "Short demo clips or videos of the real products (needs screen recordings)",
-     "who": "Both",
-     "needs": []
-    },
-    {
-     "id": "x3",
-     "t": "Changelog / release notes page",
-     "who": "Me",
-     "needs": []
-    },
-    {
-     "id": "x4",
-     "t": "Key and signing-key rotation procedure written down and tested once",
-     "who": "Me",
-     "needs": [
-      "l3"
-     ]
-    },
-    {
      "id": "x5",
-     "t": "Desktop app that connects to a Ledger Server (you asked for browser and app; only the browser is built)",
+     "t": "Desktop app that connects to a Ledger Server (the browser version is built). Needs two decisions first: whether connecting needs a desktop licence, and how to trust a server's own HTTPS certificate",
      "who": "Both",
      "needs": []
     },
@@ -912,6 +802,70 @@
   {
    "id": "w13",
    "t": "Only Ledger and Media Sync can get a Buy button (in website PR #11)"
+  },
+  {
+   "id": "a2",
+   "t": "Checked: email DNS is right (MX to Google, SPF includes Google, Google DKIM key published, DMARC set to quarantine)"
+  },
+  {
+   "id": "u1",
+   "t": "support@linesdevltd.co.uk Google Group set up, replies within 5 working days (decided)"
+  },
+  {
+   "id": "l2",
+   "t": "Licence server runs on Netlify with HTTPS at linesdevltd.co.uk/v1 (checked: /v1/health answers ok)"
+  },
+  {
+   "id": "l3",
+   "t": "Licence server is live for Ledger and Media Sync (Ledger Server is added by website PR #12, decision d6)"
+  },
+  {
+   "id": "l7",
+   "t": "Rate limits added to every public function; the smoke test checks the one-computer limit, 3 moves a year and the rate limit (run it in l6)"
+  },
+  {
+   "id": "x4",
+   "t": "Signing-key rotation procedure written (docs/LICENSING.md) and tested"
+  },
+  {
+   "id": "s7",
+   "t": "Load check at 20 departments x 10 people, 3,000 orders: screens 10x faster, 30 people at once 0.3 s instead of 31 s (Ledger PR #6)"
+  },
+  {
+   "id": "s8",
+   "t": "Safe restore command and 'Restore a backup' shortcut, tested (Ledger PR #6)"
+  },
+  {
+   "id": "s10",
+   "t": "Administrator guide on the website and as a PDF (website PR #11)"
+  },
+  {
+   "id": "u5",
+   "t": "Report a problem in Ledger (Help menu, Ledger PR #7) and Media Sync (About tab, Media Sync PR #1)"
+  },
+  {
+   "id": "p3",
+   "t": "Licence screen wording reviewed and clarified (Ledger PR #7)"
+  },
+  {
+   "id": "u4",
+   "t": "Incident plan written (drafts doc)"
+  },
+  {
+   "id": "u9",
+   "t": "Release process written for Ledger, Ledger Server and Media Sync (drafts doc)"
+  },
+  {
+   "id": "x3",
+   "t": "Release notes page, fed from updates/release-notes.json (website PR #11)"
+  },
+  {
+   "id": "m6",
+   "t": "Media Sync page lists Missing episodes and Film check, with accurate requirements (website PR #11). Add Film check screenshots after release"
+  },
+  {
+   "id": "x2",
+   "t": "Demo videos on every sellable product page: Media Sync, Ledger, Fleet Controller, and now Ledger Server (website PR #11)"
   }
  ]
 }
