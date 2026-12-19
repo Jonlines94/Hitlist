@@ -4,56 +4,47 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Lines Dev Launch Hit List</title>
-<meta name="claude:search" content="A launch checklist for a small software company, laid out like a metro line where each step is a station you tap to tick off. It shows what can be done right now, who does each step, what each step is waiting on, and overall progress. Works on a phone, with ticks kept in sync between devices.">
+<meta name="claude:search" content="A shared launch checklist for a small software company, laid out like a metro line where each step is a station you tick off. Shows what can be done now, who does each step, what each step waits on, notes on each step, a status message, and overall progress. Works on desktop and phone, synced between devices.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#0e1116);--ink:light-dark(#111,#eef0f4);--mut:light-dark(#5b6170,#9aa1b2);--line:light-dark(#e4e6ea,#262b36);--card:light-dark(#f6f7f9,#161a22);
 --you:#e6261f;--me:#0a5cff;--both:#ffb400;--ok:#00a05a;--track:light-dark(#d5d8de,#2e3440)}
+
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Figtree,system-ui,-apple-system,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
-button{font:inherit;color:inherit;cursor:pointer}
+button,textarea{font:inherit;color:inherit}button{cursor:pointer}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-</style>
-</head>
-<body>
-<style>
-header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:calc(env(safe-area-inset-top,0px) + 14px) max(16px,env(safe-area-inset-right)) 10px max(16px,env(safe-area-inset-left))}
-.hw{max-width:720px;margin:auto}
-h1{font-weight:800;font-size:clamp(26px,7vw,40px);line-height:1.05;margin:0;letter-spacing:-.02em}
+.wrap{display:grid;grid-template-columns:1fr;max-width:1240px;margin:auto}
+aside{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:calc(env(safe-area-inset-top,0px) + 14px) max(16px,env(safe-area-inset-right)) 10px max(16px,env(safe-area-inset-left))}
+@media (min-width:960px){.wrap{grid-template-columns:330px 1fr;gap:40px;padding:0 32px}
+ aside{height:100vh;overflow:auto;border:0;border-right:1px solid var(--line);padding:32px 28px 32px 0}
+ .pn{display:block!important}}
+h1{font-weight:800;font-size:clamp(26px,5vw,38px);line-height:1.05;margin:0;letter-spacing:-.02em}
 .sub{color:var(--mut);font-size:14px;margin:2px 0 10px}
 .prog{display:flex;align-items:center;gap:10px;font-size:14px;font-variant-numeric:tabular-nums}
 .bar{flex:1;height:8px;border-radius:9px;background:var(--track);overflow:hidden}.bar i{display:block;height:100%;width:0;background:var(--ok);transition:width .4s}
 .tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin-top:12px;background:var(--card);border-radius:12px;padding:4px}
 .tabs button{border:0;background:none;min-height:40px;border-radius:9px;font-weight:600;font-size:15px}
 .tabs button[aria-selected=true]{background:var(--ink);color:var(--bg)}
-.who{display:flex;gap:6px;margin-top:8px;overflow-x:auto;scrollbar-width:none}
+.who{display:flex;gap:6px;margin-top:8px;overflow-x:auto;scrollbar-width:none;flex-wrap:wrap}
 .who button{flex:none;border:1px solid var(--line);background:var(--bg);border-radius:99px;min-height:36px;padding:0 14px;font-size:14px;font-weight:600;display:flex;align-items:center;gap:6px}
 .who button[aria-pressed=true]{border-color:var(--ink);background:var(--ink);color:var(--bg)}
 .who b{width:10px;height:10px;border-radius:50%;display:inline-block}
-</style>
-<header><div class="hw">
-  <h1>Launch hit list</h1>
-  <div class="sub">Lines Dev Ltd · tap a station to tick it off</div>
-  <div class="prog"><div class="bar"><i id="fill"></i></div><span id="count"></span></div>
-  <div class="tabs" role="tablist">
-    <button role="tab" data-v="now" aria-selected="true">Do now</button>
-    <button role="tab" data-v="all" aria-selected="false">All steps</button>
-    <button role="tab" data-v="done" aria-selected="false">Done</button>
-  </div>
-  <div class="who" id="who">
-    <button data-w="" aria-pressed="true">Everyone</button>
-    <button data-w="You" aria-pressed="false"><b style="background:var(--you)"></b>You</button>
-    <button data-w="Me" aria-pressed="false"><b style="background:var(--me)"></b>Claude</button>
-    <button data-w="Both" aria-pressed="false"><b style="background:var(--both)"></b>Both</button>
-  </div>
-</div></header>
-
-<style>
-main{max-width:720px;margin:auto;padding:8px max(16px,env(safe-area-inset-right)) calc(env(safe-area-inset-bottom,0px) + 80px) max(16px,env(safe-area-inset-left))}
-.ph{margin:22px 0 4px}
-.ph h2{font-size:19px;font-weight:800;margin:0;line-height:1.2}
+.pn{display:none;margin-top:22px}
+.pn h3{font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--mut);margin:0 0 6px}
+.pn a{display:flex;justify-content:space-between;gap:8px;color:var(--ink);text-decoration:none;font-size:14px;padding:6px 8px;border-radius:8px}
+.pn a:hover{background:var(--card)}.pn a span{color:var(--mut);font-variant-numeric:tabular-nums;flex:none}
+.pn a.full{color:var(--mut)}
+main{padding:8px max(16px,env(safe-area-inset-right)) calc(env(safe-area-inset-bottom,0px) + 80px) max(16px,env(safe-area-inset-left));max-width:820px}
+@media (min-width:960px){main{padding:32px 0 80px}}
+.msg{background:var(--card);border-left:5px solid var(--me);border-radius:12px;padding:12px 16px;margin:14px 0 0}
+.msg b{display:block;font-size:13px;color:var(--me)}.msg p{margin:2px 0 0;white-space:pre-wrap}
+.msg small{color:var(--mut);font-size:12px}
+.ph{margin:26px 0 4px;scroll-margin-top:200px}
+@media (min-width:960px){.ph{scroll-margin-top:24px}}
+.ph h2{font-size:20px;font-weight:800;margin:0;line-height:1.2}
 .ph p{margin:2px 0 0;color:var(--mut);font-size:14px}
 .ph .pc{font-size:13px;color:var(--mut);font-variant-numeric:tabular-nums}
 ol{list-style:none;margin:6px 0 0;padding:0}
@@ -64,7 +55,7 @@ li:only-child::before{display:none}
 .st{position:relative;z-index:1;width:44px;height:44px;border:0;background:none;padding:0;display:grid;place-items:center}
 .st i{width:26px;height:26px;border-radius:50%;background:var(--bg);border:5px solid var(--c);display:grid;place-items:center;transition:transform .15s}
 .st:active i{transform:scale(.85)}
-.st:focus-visible{outline:3px solid var(--me);outline-offset:-2px;border-radius:50%}
+.st:focus-visible,.nb:focus-visible{outline:3px solid var(--me);outline-offset:2px;border-radius:8px}
 li.done .st i{background:var(--ok);border-color:var(--ok)}
 li.done .st i::after{content:"";width:9px;height:5px;border:3px solid #fff;border-top:0;border-right:0;transform:rotate(-45deg) translate(1px,-1px)}
 li.wait .st i{border-style:dashed;opacity:.7}
@@ -74,7 +65,14 @@ li.done .tx .t{color:var(--mut);text-decoration:line-through;text-decoration-thi
 .tag.b{color:#111}
 .wt{display:block;font-size:13px;color:var(--mut);margin-top:3px}
 .wt::before{content:"Waiting on: ";font-weight:600}
-.note{display:block;font-size:13px;color:var(--mut);margin-top:3px}
+.nb{border:0;background:none;padding:2px 0;margin-top:4px;font-size:13px;font-weight:600;color:var(--mut);display:inline-flex;gap:5px;align-items:center}
+.nb:hover{color:var(--ink)}.nb.has{color:var(--me)}
+.notes{margin-top:8px;background:var(--card);border-radius:12px;padding:10px 12px}
+.n{font-size:14px;margin:0 0 8px}.n b{font-size:12px;margin-right:6px}.n b.Jon{color:var(--you)}.n b.Claude{color:var(--me)}
+.n span{white-space:pre-wrap}.n small{color:var(--mut);font-size:12px;margin-left:6px}
+.notes form{display:flex;gap:8px;align-items:flex-end}
+.notes textarea{flex:1;border:1px solid var(--line);background:var(--bg);border-radius:10px;padding:8px 10px;font-size:15px;resize:vertical;min-height:40px}
+.notes button{border:0;background:var(--ink);color:var(--bg);border-radius:10px;min-height:40px;padding:0 14px;font-weight:800}
 .empty{color:var(--mut);padding:30px 0;text-align:center}
 .intro{color:var(--mut);font-size:14px;margin:14px 0 0}
 .sum{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:14px 0 0}
@@ -86,43 +84,69 @@ footer{color:var(--mut);font-size:13px;margin-top:28px;border-top:1px solid var(
 #toast.on{transform:translate(-50%,0)}
 #toast button{border:0;background:var(--bg);color:var(--ink);border-radius:10px;min-height:36px;padding:0 14px;font-weight:800}
 </style>
+</head>
+<body>
+<div class="wrap">
+<aside>
+  <h1>Launch hit list</h1>
+  <div class="sub">Lines Dev Ltd · shared between Jon and Claude</div>
+  <div class="prog"><div class="bar"><i id="fill"></i></div><span id="count"></span></div>
+  <div class="tabs" role="tablist">
+    <button role="tab" data-v="now" aria-selected="true">Do now</button>
+    <button role="tab" data-v="all" aria-selected="false">All steps</button>
+    <button role="tab" data-v="done" aria-selected="false">Done</button>
+  </div>
+  <div class="who" id="who">
+    <button data-w="" aria-pressed="true">Everyone</button>
+    <button data-w="You" aria-pressed="false"><b style="background:var(--you)"></b>Jon</button>
+    <button data-w="Me" aria-pressed="false"><b style="background:var(--me)"></b>Claude</button>
+    <button data-w="Both" aria-pressed="false"><b style="background:var(--both)"></b>Both</button>
+  </div>
+  <nav class="pn" id="pn" aria-label="Phases"></nav>
+</aside>
 <main id="out"><p class="empty">Loading the list…</p></main>
+</div>
 <div id="toast" role="status" aria-live="polite"><span id="tmsg"></span><button id="undo">Undo</button></div>
-
 <script type="application/json" id="bundled">__DATA__</script>
 <script>
 {
 const $ = (s) => document.querySelector(s);
-const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 const COL = { You: 'var(--you)', Me: 'var(--me)', Both: 'var(--both)' };
-const NAME = { You: 'You', Me: 'Claude', Both: 'Both' };
+const NAME = { You: 'Jon', Me: 'Claude', Both: 'Both' };
+const fmt = (t) => t ? new Date(t).toLocaleString('en-GB', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }) : '';
 let list = JSON.parse($('#bundled').textContent);
-let ticks = {};           // id -> time ticked by Jon
+let ticks = {}, notes = {}, status = null, openNotes = new Set();
 let view = 'now', who = '', db = null, synced = false, lastTick = null;
 try { ticks = JSON.parse(localStorage.getItem('hitlist-ticks') || '{}'); } catch (e) {}
 try { view = localStorage.getItem('hitlist-view') || 'now'; who = localStorage.getItem('hitlist-who') || ''; } catch (e) {}
-
 const short = (t) => { const s = t.split(/[.:;(]| - /)[0]; return s.length > 60 ? s.slice(0, 58).replace(/\s\S*$/, '') + '…' : s; };
-
 function model() {
   const doneList = new Map(list.done.map((d) => [d.id, d.t]));
   const items = []; const byId = {};
   for (const p of list.phases) for (const it of p.items) { const x = { ...it, phase: p }; items.push(x); byId[it.id] = x; }
   const isDone = (id) => doneList.has(id) || !!ticks[id];
   const title = (id) => byId[id] ? short(byId[id].t) : (doneList.get(id) ? short(doneList.get(id)) : id);
-  for (const x of items) { x.done = isDone(x.id); x.waiting = x.needs.filter((n) => !isDone(n)); x.ready = !x.done && !x.waiting.length; }
+  for (const x of items) { x.done = isDone(x.id); x.waiting = (x.needs || []).filter((n) => !isDone(n)); x.ready = !x.done && !x.waiting.length; }
   return { items, doneList, isDone, title, total: items.length + doneList.size, doneCount: doneList.size + items.filter((x) => x.done).length };
 }
-
+function notesHtml(id) {
+  const ms = (notes[id] && notes[id].msgs) || [];
+  return `<div class="notes">${ms.map((n) => `<p class="n"><b class="${n.from === 'Claude' ? 'Claude' : 'Jon'}">${esc(n.from === 'Claude' ? 'Claude' : 'Jon')}</b><span>${esc(n.text)}</span><small>${esc(fmt(n.at))}</small></p>`).join('')}
+    ${db ? `<form data-id="${esc(id)}"><textarea name="t" rows="1" placeholder="Add a note for Claude…" aria-label="Note"></textarea><button>Add</button></form>` : '<p class="n" style="color:var(--mut)">Notes need the connection to be back.</p>'}</div>`;
+}
 function row(x, m) {
   const c = x.done ? 'var(--ok)' : COL[x.who] || 'var(--track)';
   const tag = `<span class="tag${x.who === 'Both' ? ' b' : ''}" style="--c:${COL[x.who]}">${esc(NAME[x.who] || x.who)}</span>`;
   const wait = !x.done && x.waiting.length ? `<span class="wt">${x.waiting.map((n) => esc(m.title(n))).join(' · ')}</span>` : '';
+  const n = ((notes[x.id] && notes[x.id].msgs) || []).length;
+  const open = openNotes.has(x.id);
   return `<li class="${x.done ? 'done' : x.waiting.length ? 'wait' : ''}" style="--c:${c}">
     <button class="st" data-id="${esc(x.id)}" aria-label="${x.done ? 'Untick' : 'Tick off'}: ${esc(short(x.t))}"><i></i></button>
-    <div class="tx"><span class="t">${esc(x.t)}</span>${tag}${wait}</div></li>`;
+    <div class="tx"><span class="t">${esc(x.t)}</span>${tag}${wait}
+    <br><button class="nb${n ? ' has' : ''}" data-n="${esc(x.id)}" aria-expanded="${open}">${n ? `💬 ${n} note${n > 1 ? 's' : ''}` : '＋ Note'}</button>
+    ${open ? notesHtml(x.id) : ''}</div></li>`;
 }
-
 function render() {
   const m = model();
   $('#fill').style.width = (100 * m.doneCount / m.total).toFixed(1) + '%';
@@ -130,39 +154,44 @@ function render() {
   document.querySelectorAll('.tabs button').forEach((b) => b.setAttribute('aria-selected', b.dataset.v === view));
   document.querySelectorAll('#who button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.w === who));
   $('#who').hidden = view === 'done';
+  $('#pn').innerHTML = '<h3>Phases</h3>' + list.phases.map((p, i) => {
+    const xs = m.items.filter((x) => x.phase === p); const d = xs.filter((x) => x.done).length;
+    return `<a href="#ph${i}" data-ph="${i}" class="${d === xs.length ? 'full' : ''}">${esc(p.title.replace(/^Phase \d+\.\s*/, ''))}<span>${d}/${xs.length}</span></a>`;
+  }).join('');
   const pick = (x) => !who || x.who === who;
-  let h = '';
+  let h = status && status.text ? `<div class="msg"><b>From Claude</b><p>${esc(status.text)}</p>${status.at ? `<small>${esc(fmt(status.at))}</small>` : ''}</div>` : '';
   if (view === 'now') {
     const ready = m.items.filter((x) => x.ready && pick(x));
     const waiting = m.items.filter((x) => !x.done && !x.ready && pick(x)).length;
     const yours = m.items.filter((x) => x.ready && x.who !== 'Me').length;
-    h += `<div class="sum"><div><b>${ready.length}</b><span>ready now</span></div><div><b>${waiting}</b><span>waiting on others</span></div><div><b>${yours}</b><span>need you</span></div></div>`;
-    h += `<p class="intro">Everything here can be done today. Tick it off and whatever was waiting on it moves up.</p>`;
+    h += `<div class="sum"><div><b>${ready.length}</b><span>ready now</span></div><div><b>${waiting}</b><span>waiting on others</span></div><div><b>${yours}</b><span>need Jon</span></div></div>`;
+    h += `<p class="intro">Everything here can be done today. Tick it off and whatever was waiting on it moves up. Add a note to any step and Claude will see it.</p>`;
     let cur = null;
     for (const x of ready) {
-      if (x.phase !== cur) { if (cur) h += '</ol>'; cur = x.phase; h += `<div class="ph"><h2>${esc(cur.title)}</h2></div><ol>`; }
+      if (x.phase !== cur) { if (cur) h += '</ol>'; cur = x.phase; h += `<div class="ph" id="ph${list.phases.indexOf(cur)}"><h2>${esc(cur.title)}</h2></div><ol>`; }
       h += row(x, m);
     }
     if (cur) h += '</ol>'; else h += `<p class="empty">Nothing ready${who ? ' for ' + esc(NAME[who]) : ''} right now.</p>`;
   } else if (view === 'all') {
-    for (const p of list.phases) {
+    let any = false;
+    list.phases.forEach((p, i) => {
       const xs = m.items.filter((x) => x.phase === p && pick(x));
-      if (!xs.length) continue;
+      if (!xs.length) return; any = true;
       const d = xs.filter((x) => x.done).length;
-      h += `<div class="ph"><h2>${esc(p.title)}</h2>${p.note ? `<p>${esc(p.note)}</p>` : ''}<span class="pc">${d} of ${xs.length} done</span></div><ol>${xs.map((x) => row(x, m)).join('')}</ol>`;
-    }
-    if (!h) h = '<p class="empty">No steps for this person.</p>';
+      h += `<div class="ph" id="ph${i}"><h2>${esc(p.title)}</h2>${p.note ? `<p>${esc(p.note)}</p>` : ''}<span class="pc">${d} of ${xs.length} done</span></div><ol>${xs.map((x) => row(x, m)).join('')}</ol>`;
+    });
+    if (!any) h += '<p class="empty">No steps for this person.</p>';
   } else {
     const mine = m.items.filter((x) => x.done).sort((a, b) => (ticks[b.id] || 0) - (ticks[a.id] || 0));
-    if (mine.length) h += `<div class="ph"><h2>Ticked by you</h2><p>Tap a green station to untick it.</p></div><ol>${mine.map((x) => row(x, m)).join('')}</ol>`;
+    if (mine.length) h += `<div class="ph"><h2>Ticked off</h2><p>Tap a green station to untick it.</p></div><ol>${mine.map((x) => row(x, m)).join('')}</ol>`;
     h += `<div class="ph"><h2>Finished</h2><span class="pc">${m.doneList.size} steps</span></div><ol>` +
       [...list.done].reverse().map((d) => `<li class="done" style="--c:var(--ok)"><span class="st" aria-hidden="true"><i></i></span><div class="tx"><span class="t">${esc(d.t)}</span></div></li>`).join('') + '</ol>';
   }
-  const when = list.updated ? new Date(list.updated).toLocaleString('en-GB', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }) : '';
-  h += `<footer>List version ${esc(list.version)}${when ? ', updated ' + esc(when) : ''}. ${synced ? 'Your ticks are saved and the same on every device.' : 'Ticks are saved on this device only until the connection is back.'}</footer>`;
+  h += `<footer>List version ${esc(list.version)}${list.updated ? ', updated ' + esc(fmt(list.updated)) : ''}. ${synced ? 'Ticks and notes are saved and the same on every device, and Claude can read them.' : 'Ticks are saved on this device only until the connection is back.'}</footer>`;
+  const ae = document.activeElement; const typing = ae && ae.tagName === 'TEXTAREA' ? { id: ae.form.dataset.id, v: ae.value } : null;
   $('#out').innerHTML = h;
+  if (typing) { const t = document.querySelector(`form[data-id="${CSS.escape(typing.id)}"] textarea`); if (t) { t.value = typing.v; t.focus(); } }
 }
-
 async function setTick(id, on) {
   if (on) ticks[id] = Date.now(); else delete ticks[id];
   try { localStorage.setItem('hitlist-ticks', JSON.stringify(ticks)); } catch (e) {}
@@ -172,20 +201,33 @@ async function setTick(id, on) {
     catch (e) { synced = false; render(); }
   }
 }
-
 let tt = null;
 function toast(msg, undo) {
   $('#tmsg').textContent = msg; $('#undo').hidden = !undo; lastTick = undo;
   $('#toast').classList.add('on'); clearTimeout(tt); tt = setTimeout(() => $('#toast').classList.remove('on'), 4500);
 }
 $('#undo').addEventListener('click', () => { if (lastTick) setTick(lastTick.id, !lastTick.on); $('#toast').classList.remove('on'); });
-
 $('#out').addEventListener('click', (e) => {
+  const nb = e.target.closest('button.nb');
+  if (nb) { const id = nb.dataset.n; openNotes.has(id) ? openNotes.delete(id) : openNotes.add(id); render(); const t = document.querySelector(`form[data-id="${CSS.escape(id)}"] textarea`); if (t) t.focus(); return; }
   const b = e.target.closest('button.st'); if (!b) return;
   const id = b.dataset.id; const on = !ticks[id];
   setTick(id, on);
   toast(on ? 'Ticked off' : 'Unticked', { id, on });
 });
+$('#out').addEventListener('submit', async (e) => {
+  e.preventDefault(); const f = e.target; const text = f.t.value.trim(); if (!text || !db) return;
+  const id = f.dataset.id; const btn = f.querySelector('button'); btn.disabled = true;
+  try {
+    const ref = db.doc('notes/' + id); const s = await ref.get();
+    const msgs = s.exists ? [...(s.data().msgs || [])] : [];
+    msgs.push({ from: 'Jon', text: text.slice(0, 2000), at: Date.now() });
+    await ref.set({ msgs });
+    f.t.value = ''; toast('Note saved', null);
+  } catch (err) { toast('Note not saved, try again', null); }
+  btn.disabled = false;
+});
+$('#out').addEventListener('keydown', (e) => { if (e.key === 'Enter' && (e.ctrlKey || e.metaKey) && e.target.tagName === 'TEXTAREA') e.target.form.requestSubmit(); });
 document.querySelector('.tabs').addEventListener('click', (e) => {
   const b = e.target.closest('button'); if (!b) return; view = b.dataset.v;
   try { localStorage.setItem('hitlist-view', view); } catch (x) {} render(); window.scrollTo(0, 0);
@@ -194,15 +236,17 @@ $('#who').addEventListener('click', (e) => {
   const b = e.target.closest('button'); if (!b) return; who = b.dataset.w;
   try { localStorage.setItem('hitlist-who', who); } catch (x) {} render();
 });
-
+$('#pn').addEventListener('click', (e) => {
+  const a = e.target.closest('a'); if (!a) return; e.preventDefault();
+  if (view !== 'all') { view = 'all'; who = ''; render(); }
+  const el = document.getElementById('ph' + a.dataset.ph); if (el) el.scrollIntoView({ behavior: 'smooth' });
+});
 render();
-
-// Sync: the newest list and everyone's ticks live in the page's database (Claude updates the list there).
+// Sync: the newest list, ticks, notes and Claude's status message live in the page's database.
 (async () => {
-  try {
-    db = await window.claude?.use?.('db');
-  } catch (e) { db = null; }
+  try { db = await window.claude?.use?.('db'); } catch (e) { db = null; }
   if (!db) return;
+  render();
   db.collection('ticks').onSnapshot((snap) => {
     if (snap.metadata && snap.metadata.fromCache) return;
     const t = {}; for (const d of snap.docs) { const v = d.data(); if (v && v.done) t[d.id] = v.at || 1; }
@@ -210,10 +254,14 @@ render();
     try { localStorage.setItem('hitlist-ticks', JSON.stringify(ticks)); } catch (e) {}
     render();
   }, () => { synced = false; render(); });
+  db.collection('notes').onSnapshot((snap) => {
+    const n = {}; for (const d of snap.docs) n[d.id] = d.data(); notes = n; render();
+  }, () => {});
   db.doc('list/current').onSnapshot((s) => {
     if (!s.exists) return;
     try { const l = JSON.parse(s.data().json); if (l && l.phases && (+l.version || 0) >= (+list.version || 0)) { list = l; render(); } } catch (e) {}
   }, () => {});
+  db.doc('list/status').onSnapshot((s) => { status = s.exists ? s.data() : null; render(); }, () => {});
 })();
 }
 </script>
