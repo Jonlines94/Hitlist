@@ -1,6 +1,6 @@
 {
- "version": 7,
- "updated": "2026-12-15T05:45:00Z",
+ "version": 8,
+ "updated": "2026-12-20T00:45:00Z",
  "title": "Lines Dev launch hit list",
  "phases": [
   {
@@ -10,21 +10,13 @@
    "items": [
     {
      "id": "prs",
-     "t": "Review and merge last night's pull requests. Ledger: #6 (10x faster, safe restore), then #7 (Report a problem), and #5 (product sent at activation). Website: #11 (everything website and licence-server). Website #12 only if you choose it for d6. Media Sync #1 waits for its three steps below",
+     "t": "Website PR #11 is the last one to merge (it now includes #12 and the per-user pricing). Its Netlify preview build fails for a reason only visible in your Netlify account: open the failed deploy log and send me the error, or merge it anyway (a failed deploy leaves the live site as it is). Media Sync #1 still waits for its three steps below",
      "who": "You",
      "needs": []
     },
     {
-     "id": "d3",
-     "t": "Decide how Ledger Server is sold in Lemon Squeezy. Suggested: one product per size (5, 10, 25, 50 users) with the band maths in each price. Say yes or suggest another way",
-     "who": "You",
-     "needs": [
-      "d2"
-     ]
-    },
-    {
-     "id": "d6",
-     "t": "Decide which licence server Ledger Server uses. The live server (Netlify) has no Ledger Server product or per-user seats; those exist only in the separate server in the Ledger repo. Suggested: add Ledger Server to the Netlify server so there is one service",
+     "id": "d7",
+     "t": "Decide what happens at 25 vs 26 users: with per-user volume pricing, 25 users cost £659.75 but 26 cost £623.74, so 21 to 25 users pay more than 26. Options: accept it (customers will just buy 26), make the 26+ band 15% off instead of 20% (£25.49 each, so 26 users cost £662.74 and the jump goes away), or go back to only discounting the extra users",
      "who": "You",
      "needs": []
     }
@@ -68,17 +60,10 @@
      "needs": []
     },
     {
-     "id": "a7",
-     "t": "Add the Azure federated credentials for main and server-edition so builds are signed",
-     "who": "You",
-     "needs": []
-    },
-    {
      "id": "l3s",
      "t": "Ledger Server licences on the live server: merge website PR #12, then issue a test key with --seats and activate a test Ledger Server",
      "who": "Both",
      "needs": [
-      "d6",
       "wpr"
      ]
     }
@@ -144,17 +129,8 @@
      "needs": []
     },
     {
-     "id": "p4",
-     "t": "Build and sign the Ledger installer",
-     "who": "Me",
-     "needs": [
-      "a7",
-      "p1"
-     ]
-    },
-    {
      "id": "p5",
-     "t": "Replace the object in R2 with the signed Ledger-Setup.exe",
+     "t": "Download the signed installer from the Ledger Actions run of 20 Dec (Build Windows installer, Artifacts: Ledger-Windows-installer), unzip it and replace the object in R2 with Ledger-2.9.0-licensed-win-x64.exe",
      "who": "You",
      "needs": [
       "p4"
@@ -170,7 +146,7 @@
     },
     {
      "id": "p7",
-     "t": "After uploading the signed installer, set DOWNLOAD_SHA256_LEDGER and DOWNLOAD_VERSION_LEDGER in Netlify so buyers see the fingerprint and version (built in PR #11)",
+     "t": "Set DOWNLOAD_VERSION_LEDGER to 2.9.0 and DOWNLOAD_SHA256_LEDGER to 13c5f4d7c0018ef0898ab39cfa80321882c2ce97be9ac1e9ba6c4154461ee417 in Netlify, so buyers see the version and fingerprint (works once PR #11 is merged)",
      "who": "You",
      "needs": [
       "p5",
@@ -266,16 +242,7 @@
      "t": "Ledger Server licence settings and a 'licensed' build option are ready (Ledger PR #5); they work once Ledger Server is on the live licence server (website PR #12)",
      "who": "You",
      "needs": [
-      "d6"
-     ]
-    },
-    {
-     "id": "s5",
-     "t": "Ledger Server: build the signed installer and confirm Windows no longer shows the warning",
-     "who": "Me",
-     "needs": [
-      "a7",
-      "s4"
+      "wpr"
      ]
     },
     {
@@ -339,7 +306,7 @@
     },
     {
      "id": "sh2",
-     "t": "Create the Ledger Server products per size and set LS_VARIANT_SEATS on the licensing server",
+     "t": "Create the Ledger Server product in Lemon Squeezy: one yearly subscription variant with volume pricing and quantity on (1-5 £29.99, 6-10 £26.99, 11-25 £26.39, 26+ £23.99), then set LEMONSQUEEZY_VARIANT_LEDGER_SERVER in Netlify",
      "who": "You",
      "needs": [
       "d3",
@@ -866,6 +833,30 @@
   {
    "id": "x2",
    "t": "Demo videos on every sellable product page: Media Sync, Ledger, Fleet Controller, and now Ledger Server (website PR #11)"
+  },
+  {
+   "id": "d3",
+   "t": "Decided: Ledger Server sold per user, any number of users, and the band the total falls in prices every user (1-5 £29.99, 6-10 £26.99, 11-25 £26.39, 26+ £23.99). One Lemon Squeezy product with volume pricing; seats follow the quantity bought and any later change (built, website PR #11)"
+  },
+  {
+   "id": "d6",
+   "t": "Decided: Ledger Server licences go on the live Netlify licence server (PR #12 merged into PR #11)"
+  },
+  {
+   "id": "prsl",
+   "t": "Ledger PRs merged: #6 (10x faster, safe restore), #7 (Report a problem), #5 (product sent at activation). 134/134 unit tests pass on main"
+  },
+  {
+   "id": "s5",
+   "t": "Signed Ledger Server installer built from main: signature valid (Lines Dev Ltd.), installs and runs on a clean Windows machine"
+  },
+  {
+   "id": "p4",
+   "t": "Signed Ledger 2.9.0 desktop installer built from main (Ledger-2.9.0-licensed-win-x64.exe, signature valid). SHA-256 13c5f4d7c0018ef0898ab39cfa80321882c2ce97be9ac1e9ba6c4154461ee417"
+  },
+  {
+   "id": "a7",
+   "t": "Checked: Azure signing works on main for both the desktop and the Ledger Server builds (server-edition is merged into main, so no separate credential needed)"
   }
  ]
 }
