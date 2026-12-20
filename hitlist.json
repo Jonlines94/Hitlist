@@ -1,6 +1,6 @@
 {
- "version": 11,
- "updated": "2026-12-20T00:58:00Z",
+ "version": 12,
+ "updated": "2026-12-20T01:20:00Z",
  "title": "Lines Dev launch hit list",
  "phases": [
   {
@@ -16,7 +16,7 @@
    "items": [
     {
      "id": "a1",
-     "t": "Put every account and secret in a password manager with a recovery plan: GitHub, Lemon Squeezy, Azure, Cloudflare R2, hosting, domain, licensing server",
+     "t": "Put every account and secret in a password manager with emergency access for your co-founder. The full list, with what to do if each is lost or leaked, is in the doc 'Lines Dev Ltd accounts, secrets and recovery plan'",
      "who": "You",
      "needs": []
     },
@@ -42,7 +42,33 @@
     },
     {
      "id": "a6",
-     "t": "Tell your accountant about software sales, subscriptions and VAT thresholds",
+     "t": "Accounts in-house (no accountant): Lemon Squeezy is the merchant of record, so it charges and pays the VAT on customer sales; the company's income is what Lemon Squeezy pays out. Download each payout statement and keep it with receipts for every cost (Netlify, Azure, Apple, domain, Lemon Squeezy fees)",
+     "who": "You",
+     "needs": []
+    },
+    {
+     "id": "a6b",
+     "t": "Register the company for Corporation Tax with HMRC within 3 months of the first sale, if not already registered",
+     "who": "You",
+     "needs": [
+      "sl3"
+     ]
+    },
+    {
+     "id": "a6c",
+     "t": "Both directors: complete identity verification at Companies House (GOV.UK One Login) before the next confirmation statement",
+     "who": "You",
+     "needs": []
+    },
+    {
+     "id": "a6d",
+     "t": "Diarise the yearly filings: confirmation statement each year; annual accounts to Companies House within 9 months of the year end; pay Corporation Tax 9 months and 1 day after; file the Company Tax Return within 12 months, through commercial software",
+     "who": "You",
+     "needs": []
+    },
+    {
+     "id": "a6e",
+     "t": "Ask the HMRC VAT helpline whether Lemon Squeezy payouts count towards the £90,000 VAT registration threshold, and keep an eye on the yearly total",
      "who": "You",
      "needs": []
     },
@@ -71,7 +97,7 @@
     },
     {
      "id": "l4",
-     "t": "Turn on nightly licence backups: add LICENCE_ADMIN_TOKEN and BACKUP_PASSPHRASE as secrets in the website repo (built and restore-tested; see docs/LICENSING.md)",
+     "t": "Turn on nightly licence backups: add LICENCE_ADMIN_TOKEN and BACKUP_PASSPHRASE as secrets in the website repo (GitHub, Settings, Secrets and variables, Actions)",
      "who": "You",
      "needs": [
       "l1",
@@ -80,7 +106,7 @@
     },
     {
      "id": "l5",
-     "t": "Uptime check is running: make sure GitHub emails you about failed workflows (GitHub, Settings, Notifications, Actions)",
+     "t": "Failure alerts are built (website PR #14): when the uptime check, backup or smoke test fails, a GitHub issue opens and GitHub emails you. Merge PR #14 to switch them on",
      "who": "You",
      "needs": [
       "wpr"
@@ -88,7 +114,7 @@
     },
     {
      "id": "l6",
-     "t": "Run the production smoke test: node tools/licence-smoke.cjs --rate-limit (one command; uses a throwaway key and cancels it)",
+     "t": "Run the production smoke test from GitHub: merge PR #14, add LICENCE_ADMIN_TOKEN as a website repo secret (same value as in Netlify, needed for l4 too), then Actions, Licence smoke test, Run workflow (or ask Claude to start it)",
      "who": "You",
      "needs": [
       "wpr"
@@ -491,6 +517,12 @@
    "note": "The first real customers, with a safety net.",
    "items": [
     {
+     "id": "nfy",
+     "t": "Move Netlify back to a paid plan before the soft launch: on the free plan, using up the monthly credits pauses the whole site and the licence server",
+     "who": "You",
+     "needs": []
+    },
+    {
      "id": "sl1",
      "t": "Final full check of the website (a dry run passed on 15 Dec: 155/155 QA checks, 989 internal links, no broken ones): repeat on launch day",
      "who": "Me",
@@ -526,7 +558,8 @@
      "who": "Both",
      "needs": [
       "sl2",
-      "u1"
+      "u1",
+      "nfy"
      ]
     },
     {
