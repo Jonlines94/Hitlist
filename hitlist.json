@@ -1,6 +1,6 @@
 {
- "version": 8,
- "updated": "2026-12-20T00:45:00Z",
+ "version": 9,
+ "updated": "2026-12-20T00:50:00Z",
  "title": "Lines Dev launch hit list",
  "phases": [
   {
@@ -10,7 +10,7 @@
    "items": [
     {
      "id": "prs",
-     "t": "Website PR #11 is the last one to merge (it now includes #12 and the per-user pricing). Its Netlify preview build fails for a reason only visible in your Netlify account: open the failed deploy log and send me the error, or merge it anyway (a failed deploy leaves the live site as it is). Media Sync #1 still waits for its three steps below",
+     "t": "Merge website PR #11 (it now includes #12 and the per-user pricing). The preview build is fixed and working: check https://deploy-preview-11--linesdevltd.netlify.app, then merge or tell Claude to. Media Sync #1 still waits for its three steps below",
      "who": "You",
      "needs": []
     },
@@ -857,6 +857,10 @@
   {
    "id": "a7",
    "t": "Checked: Azure signing works on main for both the desktop and the Ledger Server builds (server-edition is merged into main, so no separate credential needed)"
+  },
+  {
+   "id": "nfix",
+   "t": "Fixed the Netlify preview builds: the secret scan matched the real DOWNLOAD_OBJECT_LEDGER value inside a test file. The test now uses a made-up name, and the preview builds again"
   }
  ]
 }
