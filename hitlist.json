@@ -1,6 +1,6 @@
 {
- "version": 12,
- "updated": "2026-12-20T01:20:00Z",
+ "version": 13,
+ "updated": "2026-12-20T01:30:00Z",
  "title": "Lines Dev launch hit list",
  "phases": [
   {
@@ -105,16 +105,8 @@
      ]
     },
     {
-     "id": "l5",
-     "t": "Failure alerts are built (website PR #14): when the uptime check, backup or smoke test fails, a GitHub issue opens and GitHub emails you. Merge PR #14 to switch them on",
-     "who": "You",
-     "needs": [
-      "wpr"
-     ]
-    },
-    {
      "id": "l6",
-     "t": "Run the production smoke test from GitHub: merge PR #14, add LICENCE_ADMIN_TOKEN as a website repo secret (same value as in Netlify, needed for l4 too), then Actions, Licence smoke test, Run workflow (or ask Claude to start it)",
+     "t": "Run the production smoke test: add LICENCE_ADMIN_TOKEN as a website repo secret (same value as in Netlify, needed for l4 too), then tell Claude to start the Licence smoke test job",
      "who": "You",
      "needs": [
       "wpr"
@@ -886,6 +878,10 @@
   {
    "id": "pr13",
    "t": "Website PR #13 merged: Ledger Server 15% off from 25 users is on the live site"
+  },
+  {
+   "id": "l5",
+   "t": "Failure alerts are live (website PR #14): if the uptime check, nightly backup or smoke test fails, a GitHub issue opens and GitHub emails you; it closes when things recover. Uptime check with alerts passed on 20 Dec"
   }
  ]
 }
