@@ -1,6 +1,6 @@
 {
- "version": 9,
- "updated": "2026-12-20T00:50:00Z",
+ "version": 10,
+ "updated": "2026-12-20T00:55:00Z",
  "title": "Lines Dev launch hit list",
  "phases": [
   {
@@ -9,14 +9,8 @@
    "note": "Nothing else can be finished until these are answered. Most take minutes.",
    "items": [
     {
-     "id": "prs",
-     "t": "Merge website PR #11 (it now includes #12 and the per-user pricing). The preview build is fixed and working: check https://deploy-preview-11--linesdevltd.netlify.app, then merge or tell Claude to. Media Sync #1 still waits for its three steps below",
-     "who": "You",
-     "needs": []
-    },
-    {
-     "id": "d7",
-     "t": "Decide what happens at 25 vs 26 users: with per-user volume pricing, 25 users cost £659.75 but 26 cost £623.74, so 21 to 25 users pay more than 26. Options: accept it (customers will just buy 26), make the 26+ band 15% off instead of 20% (£25.49 each, so 26 users cost £662.74 and the jump goes away), or go back to only discounting the extra users",
+     "id": "pr13",
+     "t": "Merge website PR #13 (15% off from 25 users, decision d7). Preview builds fine; tell Claude to merge or merge it yourself",
      "who": "You",
      "needs": []
     }
@@ -61,7 +55,7 @@
     },
     {
      "id": "l3s",
-     "t": "Ledger Server licences on the live server: merge website PR #12, then issue a test key with --seats and activate a test Ledger Server",
+     "t": "Ledger Server licences on the live server: issue a test key with --seats (node tools/licence-admin.cjs issue ledger-server --seats 5) and activate a test Ledger Server",
      "who": "Both",
      "needs": [
       "wpr"
@@ -93,7 +87,7 @@
     },
     {
      "id": "l5",
-     "t": "Uptime check (every 15 minutes) starts when PR #11 is merged: make sure GitHub emails you about failed workflows (GitHub Settings, Notifications)",
+     "t": "Uptime check is running: make sure GitHub emails you about failed workflows (GitHub, Settings, Notifications, Actions)",
      "who": "You",
      "needs": [
       "wpr"
@@ -102,14 +96,6 @@
     {
      "id": "l6",
      "t": "Run the production smoke test: node tools/licence-smoke.cjs --rate-limit (one command; uses a throwaway key and cancels it)",
-     "who": "You",
-     "needs": [
-      "wpr"
-     ]
-    },
-    {
-     "id": "l9",
-     "t": "Licensing admin runbook is written (drafts doc); merge website PR #11 so find and extend work",
      "who": "You",
      "needs": [
       "wpr"
@@ -238,14 +224,6 @@
      ]
     },
     {
-     "id": "s4",
-     "t": "Ledger Server licence settings and a 'licensed' build option are ready (Ledger PR #5); they work once Ledger Server is on the live licence server (website PR #12)",
-     "who": "You",
-     "needs": [
-      "wpr"
-     ]
-    },
-    {
      "id": "s6",
      "t": "Trial on a real Windows VM: install, sign in from other PCs, HTTPS certificate, restart the VM, upgrade",
      "who": "You",
@@ -306,7 +284,7 @@
     },
     {
      "id": "sh2",
-     "t": "Create the Ledger Server product in Lemon Squeezy: one yearly subscription variant with volume pricing and quantity on (1-5 £29.99, 6-10 £26.99, 11-25 £26.39, 26+ £23.99), then set LEMONSQUEEZY_VARIANT_LEDGER_SERVER in Netlify",
+     "t": "Create the Ledger Server product in Lemon Squeezy: one yearly subscription variant with volume pricing and quantity on (1-5 £29.99, 6-10 £26.99, 11-24 £26.39, 25+ £25.49), then set LEMONSQUEEZY_VARIANT_LEDGER_SERVER in Netlify",
      "who": "You",
      "needs": [
       "d3",
@@ -437,8 +415,7 @@
      "t": "Pricing page showing only real prices and what each includes",
      "who": "Me",
      "needs": [
-      "sh1",
-      "wpr"
+      "sh1"
      ]
     },
     {
@@ -470,12 +447,6 @@
      "needs": [
       "p5"
      ]
-    },
-    {
-     "id": "wpr",
-     "t": "Merge website PR #11 (after checking its Netlify preview): prices, guide, release notes, About draft, licence-server rate limits, backups, uptime check and admin commands",
-     "who": "You",
-     "needs": []
     },
     {
      "id": "drafts",
@@ -861,6 +832,30 @@
   {
    "id": "nfix",
    "t": "Fixed the Netlify preview builds: the secret scan matched the real DOWNLOAD_OBJECT_LEDGER value inside a test file. The test now uses a made-up name, and the preview builds again"
+  },
+  {
+   "id": "wpr",
+   "t": "Website PR #11 merged and live (prices, admin guide, release notes, About draft, licence-server rate limits, backups, uptime check, admin commands, Ledger Server licences on Netlify)"
+  },
+  {
+   "id": "prs",
+   "t": "All the pull requests from 15 Dec are merged (Ledger #5, #6, #7; website #11 and #12)"
+  },
+  {
+   "id": "d7",
+   "t": "Decided: top band is 15% off from 25 users, so adding a user never lowers the total. Bands 1-5 £29.99, 6-10 £26.99, 11-24 £26.39, 25+ £25.49 (website PR #13)"
+  },
+  {
+   "id": "l9",
+   "t": "Licensing admin runbook written and its find and extend commands are live (PR #11 merged)"
+  },
+  {
+   "id": "s4",
+   "t": "Ledger Server licence settings and licensed build are live (Ledger PR #5 and website PR #12 merged)"
+  },
+  {
+   "id": "ut1",
+   "t": "Uptime check runs on the live site every 15 minutes (first run passed 20 Dec)"
   }
  ]
 }
