@@ -1,20 +1,13 @@
 {
- "version": 10,
- "updated": "2026-12-20T00:55:00Z",
+ "version": 11,
+ "updated": "2026-12-20T00:58:00Z",
  "title": "Lines Dev launch hit list",
  "phases": [
   {
    "id": "p0",
    "title": "Phase 0. Decisions only you can make",
    "note": "Nothing else can be finished until these are answered. Most take minutes.",
-   "items": [
-    {
-     "id": "pr13",
-     "t": "Merge website PR #13 (15% off from 25 users, decision d7). Preview builds fine; tell Claude to merge or merge it yourself",
-     "who": "You",
-     "needs": []
-    }
-   ]
+   "items": []
   },
   {
    "id": "p1",
@@ -856,6 +849,10 @@
   {
    "id": "ut1",
    "t": "Uptime check runs on the live site every 15 minutes (first run passed 20 Dec)"
+  },
+  {
+   "id": "pr13",
+   "t": "Website PR #13 merged: Ledger Server 15% off from 25 users is on the live site"
   }
  ]
 }
